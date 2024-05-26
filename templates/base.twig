@@ -1,0 +1,33 @@
+{#
+	This is the base template file for the theme.
+#}
+
+{{ fn('ap_cache_headers') }}
+<!DOCTYPE html>
+
+<html class="no-js" {{ fn('language_attributes') }}>
+	{# Meta head #}
+	{% include "parts/head.twig" %}
+
+	<body class="body-class {{ body_class }}">
+		{{ fn('wp_body_open') }}
+
+		{# Global header #}
+		<div id="site-header" class="header-container">
+			{% include "parts/header.twig" %}
+		</div>
+
+		{# Content block #}
+		<div id="site-content" class="content-wrapper">
+			{% block content %}
+				{% include "parts/main.twig" %}
+			{% endblock %}
+		</div>
+
+		{# Global footer #}
+		<div id="site-footer" class="footer-container">
+			{% include "parts/footer.twig" %}
+		</div>
+	</body>
+
+</html>

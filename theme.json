@@ -1,0 +1,636 @@
+{
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"defaultPalette": false,
+			"custom": false,
+			"duotone": [],
+			"customDuotone": false,
+			"gradients": [],
+			"customGradient": false,
+			"link": true,
+			"palette": [
+				{
+					"name": "Black",
+					"slug": "black",
+					"color": "#2A2A2A"
+				},
+				{
+					"name": "Dark gray",
+					"slug": "darkgray",
+					"color": "#575757"
+				},
+				{
+					"name": "Light gray",
+					"slug": "lightgray",
+					"color": "#EFEFEF"
+				},
+				{
+					"name": "White",
+					"slug": "white",
+					"color": "#FAFAFA"
+				},
+				{
+					"name": "Primary",
+					"slug": "primary",
+					"color": "#0F3052"
+				},
+				{
+					"name": "Primary 80",
+					"slug": "primary-80",
+					"color": "#3B547A"
+				},
+				{
+					"name": "Primary 60",
+					"slug": "primary-60",
+					"color": "#647CA4"
+				},
+				{
+					"name": "Primary 40",
+					"slug": "primary-40",
+					"color": "#8EA6D0"
+				},
+				{
+					"name": "Primary 20",
+					"slug": "primary-20",
+					"color": "#BBD2FE"
+				},
+				{
+					"name": "Secondary",
+					"slug": "secondary",
+					"color": "#A3ABBD"
+				},
+				{
+					"name": "Accent",
+					"slug": "accent",
+					"color": "#4F1F2D"
+				},
+				{
+					"name": "Accent Light",
+					"slug": "accent-light",
+					"color": "#BEA5AA"
+				},
+				{
+					"name": "Accent Bright",
+					"slug": "accent-bright",
+					"color": "#ff0800"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "62rem",
+			"wideSize": "80rem"
+		},
+		"spacing": {
+			"spacingScale": {
+				"steps": 0
+			},
+			"spacingSizes": [
+				{
+					"size": "1rem",
+					"slug": "xs",
+					"name": "xsmall"
+				},
+				{
+					"size": "1.5rem",
+					"slug": "sm",
+					"name": "small"
+				},
+				{
+					"size": "2rem",
+					"slug": "md",
+					"name": "medium"
+				},
+				{
+					"size": "4rem",
+					"slug": "lg",
+					"name": "large"
+				},
+				{
+					"size": "6rem",
+					"slug": "xl",
+					"name": "xlarge"
+				},
+				{
+					"size": "8rem",
+					"slug": "xxl",
+					"name": "xxlarge"
+				}
+			],
+			"customMargin": true,
+			"customPadding": true,
+			"units": [
+				"rem",
+				"em",
+				"%",
+				"px",
+				"vh",
+				"vw"
+			]
+		},
+		"typography": {
+			"dropCap": true,
+			"customFontSize": true,
+			"customLineHeight": true,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/Roboto/Roboto-Regular.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto",
+							"fontStretch": "normal",
+							"fontStyle": "italic",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/Roboto/Roboto-Italic.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto",
+							"fontStretch": "normal",
+							"fontStyle": "medium",
+							"fontWeight": "500",
+							"src": [
+								"file:./assets/webfonts/Roboto/Roboto-Medium.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/webfonts/Roboto/Roboto-Bold.ttf"
+							]
+						}
+					],
+					"fontFamily": "Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif",
+					"name": "System Font",
+					"slug": "system-font"
+				},
+				{
+					"fontFace": [
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Poppins",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"src": [
+								"file:./assets/webfonts/Poppins/Poppins-Light.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Poppins",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/Poppins/Poppins-Regular.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Poppins",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"src": [
+								"file:./assets/webfonts/Poppins/Poppins-Medium.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Poppins",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/webfonts/Poppins/Poppins-SemiBold.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Poppins",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/webfonts/Poppins/Poppins-Bold.ttf"
+							]
+						}
+					],
+					"fontFamily": "Poppins, Montserrat, Oxygen-Sans, Ubuntu, Cantarell, Helvetica\\ Neue, sans-serif",
+					"name": "main Font",
+					"slug": "main-font"
+				},
+				{
+					"fontFace": [
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Montserrat",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"src": [
+								"file:./assets/webfonts/Montserrat/static/Montserrat-Light.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Montserrat",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/Montserrat/static/Montserrat-Regular.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Montserrat",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"src": [
+								"file:./assets/webfonts/Montserrat/static/Montserrat-Medium.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Montserrat",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/webfonts/Montserrat/static/Montserrat-SemiBold.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Montserrat",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/webfonts/Montserrat/static/Montserrat-Bold.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Montserrat",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "800",
+							"src": [
+								"file:./assets/webfonts/Montserrat/static/Montserrat-ExtraBold.ttf"
+							]
+						}
+					],
+					"fontFamily": "Montserrat, Oxygen-Sans, Ubuntu, Cantarell, Helvetica\\ Neue, sans-serif",
+					"name": "Heading Font",
+					"slug": "heading-font"
+				},
+				{
+					"fontFace": [
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto Mono",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"src": [
+								"file:./assets/webfonts/Roboto_Mono/static/RobotoMono-Light.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto Mono",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/Roboto_Mono/static/RobotoMono-Regular.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto Mono",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"src": [
+								"file:./assets/webfonts/Roboto_Mono/static/RobotoMono-Medium.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto Mono",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/webfonts/Roboto_Mono/static/RobotoMono-SemiBold.ttf"
+							]
+						},
+						{
+							"fontDisplay": "optional",
+							"fontFamily": "Roboto Mono",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/webfonts/Roboto_Mono/static/RobotoMono-Bold.ttf"
+							]
+						}
+					],
+					"fontFamily": "Roboto\\ Mono, Oxygen-Sans, Ubuntu, Cantarell, Helvetica\\ Neue, sans-serif",
+					"name": "Mono Font",
+					"slug": "mono-font"
+				}
+			],
+			"fontSizes": [
+				{
+					"fluid": false,
+					"size": "0.813rem",
+					"slug": "small",
+					"name": "Small"
+				},
+				{
+					"fluid": false,
+					"size": "1rem",
+					"slug": "normal",
+					"name": "Paragraph"
+				},
+				{
+					"fluid": {
+						"min": "1rem",
+						"max": "1.125rem"
+					},
+					"size": "1.125rem",
+					"slug": "medium",
+					"name": "Ingress"
+				},
+				{
+					"fluid": {
+						"min": "1rem",
+						"max": "1.25rem"
+					},
+					"size": "1.25rem",
+					"slug": "large",
+					"name": "Heading 4"
+				},
+				{
+					"fluid": {
+						"min": "1.125rem",
+						"max": "1.5rem"
+					},
+					"size": "1.5rem",
+					"slug": "xlarge",
+					"name": "Heading 3"
+				},
+				{
+					"fluid": {
+						"min": "1.5rem",
+						"max": "2rem"
+					},
+					"size": "2rem",
+					"slug": "huge",
+					"name": "Heading 2"
+				},
+				{
+					"fluid": {
+						"min": "2.375rem",
+						"max": "3.375rem"
+					},
+					"size": "3.375rem",
+					"slug": "gigantic",
+					"name": "Heading 1"
+				}
+
+			]
+		},
+		"custom": {
+			"typography": {
+				"line-height": {
+					"tiny": 1.1,
+					"small": 1.25,
+					"normal": 1.5,
+					"medium": 1.65
+				}
+			},
+			"color": {
+				"link": "#36597D",
+				"warning-dark": "#931B1B",
+				"warning-light": "#F8E2E2",
+				"success-dark": "#0F6115",
+				"success-light": "#E8FCE8"
+			}
+		},
+		"blocks": {
+			"core/button": {
+				"color": {
+					"palette": [
+						
+					]
+				},
+				"typography": {
+					"fluid": false,
+					"fontSizes": [
+						{
+							"size": "0.875",
+							"slug": "small",
+							"name": "Small"
+						},
+						{
+							"size": "1.125rem",
+							"slug": "medium",
+							"name": "Normal"
+						},
+						{
+							"size": "1.5rem",
+							"slug": "xlarge",
+							"name": "xLarge"
+						}
+					]
+				}
+			}
+		}
+	},
+	"styles": {
+		"spacing": {
+			"blockGap": "1.5rem"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--white)",
+			"text": "var(--wp--preset--color--black)"
+		},
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--normal)",
+			"fontFamily": "var(--wp--preset--font-family--main-font)",
+			"lineHeight": "var(--wp--custom--typography--line-height--normal)"
+		},
+		"elements": {
+			"summary": {
+				"typography": {
+					"fontWeight": 700
+				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--heading-font)",
+					"fontWeight": 700,
+					"lineHeight": "var(--wp--custom--typography--line-height--small)"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--gigantic)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--huge)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--main-font)",
+					"fontSize": "var(--wp--preset--font-size--xlarge)",
+					"fontWeight": 400
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--main-font)",
+					"fontSize": "var(--wp--preset--font-size--large)"
+				}
+			},
+			"h5": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--main-font)",
+					"fontSize": "var(--wp--preset--font-size--medium)",
+					"textTransform": "uppercase"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--main-font)",
+					"fontSize": "var(--wp--preset--font-size--normal)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--custom--color--link)"
+				},
+				"typography": {
+					"textDecoration": "underline",
+					"fontWeight": 700
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "underline dashed"
+					}
+				},
+				":focus": {
+					"typography": {
+						"textDecoration": "underline dashed"
+					}
+				}
+			},
+			"button": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--medium)",
+					"fontWeight": 500
+				},
+				"border": {
+					"radius": "5em"
+				},
+				"color": {
+					"background": "var(--wp--preset--color--secondary)",
+					"text": "var(--wp--preset--color--black)"
+				},
+				"spacing": {
+					"padding": {
+						"top": "var(--wp--preset--spacing--xs)",
+						"left": "var(--wp--preset--spacing--md)",
+						"bottom": "var(--wp--preset--spacing--xs)",
+						"right": "var(--wp--preset--spacing--md)"
+					}
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "underline"
+					}
+				},
+				":focus": {
+					"typography": {
+						"textDecoration": "underline dashed"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/buttons": {
+				"spacing": {
+					"blockGap": "1rem"
+				}
+			},
+			"core/cover": {
+				"color": {
+					"text": "var(--wp--preset--color--white)"
+				}
+			},
+			"core/quote": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--medium)",
+					"lineHeight": "var(--wp--custom--typography--line-height--medium)"
+				}
+			},
+			"core/columns": {
+				"spacing": {
+					"blockGap": "2rem"
+				}
+			},
+			"core/post-title": {
+				"elements": {
+					"link": {
+						"color": {
+							"text": "var(--wp--preset--color--black)"
+						},
+						"typography": {
+							"textDecoration": "none"
+						},
+						":hover": {
+							"typography": {
+								"textDecoration": "underline"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"customTemplates": [
+		{
+			"name": "block-template",
+			"title": "Block template",
+			"postTypes": [ "page" ]
+		}
+	]
+}

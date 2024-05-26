@@ -1,0 +1,387 @@
+# Copyright (C) 2016 Automattic
+# Copyright (C) 2020 Avidly
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AP Theme 2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/avidly-"
+"theme\n"
+"POT-Creation-Date: 2023-02-14T12:01:45+00:00\n"
+"PO-Revision-Date: 2023-02-14 14:02+0200\n"
+"Last-Translator: \n"
+"Language-Team: Avidly Digital <help@avidlyagency.com>\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;_n:2,1;_x:2c,1;esc_attr__;__ngettext:1,2;"
+"__ngettext_noop:1,2;_n_noop:1,2;_c;_nc:4c,1,2;_nx_noop:4c,1,2;"
+"_ex:1,2c;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;"
+"esc_html_x:1,2c;_nx:4c,1,2\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: bower_components\n"
+"X-Poedit-SearchPathExcluded-1: node_modules\n"
+"X-Poedit-SearchPathExcluded-2: _src\n"
+
+#. Theme Name of the theme
+msgid "AP Theme"
+msgstr ""
+
+#. Theme URI of the theme
+msgid "https://avidlyagency.com"
+msgstr ""
+
+#. Description of the theme
+msgid "Custom theme by Avidly."
+msgstr ""
+
+#. translators: 404 page title.
+#: 404.php:34
+msgctxt "theme UI"
+msgid "404 - Page not found"
+msgstr "404 - Sivua ei löydy"
+
+#. translators: 404 page error message.
+#: 404.php:44
+msgctxt "theme UI"
+msgid "Oops! That page can&rsquo;t be found."
+msgstr "Hups, etsimääsi sisältöä löytynyt."
+
+#. translators: Link to front page.
+#: 404.php:51 header.php:49
+msgctxt "theme UI"
+msgid "Go to front page"
+msgstr "Siirry etusivulle"
+
+#. translators: Comment title (singular): %1$s title.
+#: comments.php:32
+msgctxt "comments UI"
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr "Yksi kommentti: &ldquo;%1$s&rdquo;"
+
+#. translators: Comment title (plurar): %1$s comment count number, %2$s title.
+#: comments.php:40
+msgctxt "comments UI"
+msgid "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr "%1$s kommenttia: &ldquo;%2$s&rdquo;"
+
+#. translators: Commenting is closed message.
+#: comments.php:71
+msgctxt "comments UI"
+msgid "Comments are closed."
+msgstr "Kommentointi on suljettu."
+
+#: footer.php:11
+msgctxt "theme UI: aria landmark"
+msgid "Site footer"
+msgstr "Sivuston alatunniste"
+
+#: footer.php:14
+msgctxt "menu UI: aria landmark"
+msgid "Policy menu"
+msgstr "Selostevalikko"
+
+#: header.php:34
+msgctxt "theme UI: aria landmark"
+msgid "Site header"
+msgstr "Sivuston ylätunniste"
+
+#. translators: Link to skip site section.
+#: header.php:39
+msgctxt "theme UI: skip link"
+msgid "Skip to the content"
+msgstr "Siirry sisältöön"
+
+#. translators: Mobile menu toggle button.
+#: header.php:62
+msgctxt "menu UI: toggle"
+msgid "Menu"
+msgstr "Valikko"
+
+#: header.php:71
+msgctxt "menu UI: aria landmark"
+msgid "Primary menu"
+msgstr "Päävalikko"
+
+#. translators: %s parent page title.
+#: inc/class/class-disclosure-nav-menu.php:51
+msgctxt "menu UI: aria landmark"
+msgid "Submenu for %s"
+msgstr "%s alavalikko"
+
+#. translators: Submenu toggle button: %s parent page title.
+#: inc/class/class-disclosure-nav-menu.php:194
+msgctxt "menu UI: toggle"
+msgid "Submenu: %s"
+msgstr "Alavalikko: %s"
+
+#. translators: %s post date.
+#: inc/helpers/helper-functions.php:19
+msgctxt "theme UI"
+msgid "<span class=\"sr-only\">Posted on</span> %s"
+msgstr "<span class=\"screen-reader-text\">Julkaistu </span>%s"
+
+#. translators: Site search link.
+#: inc/helpers/helper-functions.php:55 index.php:42
+msgctxt "theme UI"
+msgid "Search from site"
+msgstr "Hae sivustolta"
+
+#: inc/_conf/register-assets.php:96
+msgctxt "theme UI"
+msgid "(opens in a new window)"
+msgstr "(avautuu uuteen ikkunaan)"
+
+#: inc/_conf/register-block-patterns.php:21
+msgctxt "admin UI: block pattern category"
+msgid "Content areas"
+msgstr "Sisältö"
+
+#: inc/_conf/register-block-patterns.php:27
+msgctxt "admin UI: block pattern category"
+msgid "Query loop areas"
+msgstr "Nostot"
+
+#: inc/_conf/register-block-templates.php:175
+msgctxt "placeholder"
+msgid "Add ingress text."
+msgstr "Lisää ingressi tähän."
+
+#: inc/_conf/register-menus.php:18
+msgctxt "admin UI: menu name"
+msgid "Primary menu"
+msgstr "Päävalikko"
+
+#: inc/_conf/register-menus.php:19
+msgctxt "admin UI: menu UI"
+msgid "Policy menu"
+msgstr "Selostevalikko"
+
+#: inc/_conf/register-sidebars.php:18
+msgctxt "admin UI: widget area"
+msgid "Footer"
+msgstr "Alatunniste"
+
+#: inc/_conf/register-sidebars.php:20
+msgctxt "admin UI: widget area"
+msgid "Add widgets here."
+msgstr "Lisää vimpaimia tähän."
+
+#: patterns/hero-01-post.php
+msgctxt "Pattern title"
+msgid "Artikkelin hero"
+msgstr ""
+
+#: patterns/query-01-latest-posts.php
+msgctxt "Pattern title"
+msgid "Uusimmat artikkelit"
+msgstr ""
+
+#. translators: %s post category.
+#: template-parts/card/content.php:48
+msgctxt "theme UI"
+msgid "<span class=\"screen-reader-text\">In category </span>%s"
+msgstr "<span class=\"screen-reader-text\">Kategoriassa </span>%s"
+
+#. translators: Default no content message
+#: template-parts/entry/none.php:18
+msgctxt "theme UI"
+msgid "No content found."
+msgstr "Sisältöä ei löytynyt."
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black and primary"
+msgstr "Musta ja ensisijainen"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Black"
+msgstr "Musta"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark gray"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light gray"
+msgstr "Vaalean harmaa"
+
+#: theme.json
+msgctxt "Color name"
+msgid "White"
+msgstr "Valkoinen"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Ensisijainen"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "Toissijainen"
+
+#: theme.json
+msgctxt "Color name"
+msgid "accent"
+msgstr "Tertiääri"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "xsmall"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "xlarge"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "xxlarge"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System Font"
+msgstr "Järjestelmä"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Heading Font"
+msgstr "Otsikko"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Pieni"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Paragraph"
+msgstr "Leipateksti"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Ingress"
+msgstr "Ingressi"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 4"
+msgstr "Otsikko 4"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 3"
+msgstr "Otsikko 3"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 2"
+msgstr "Otsikko 2"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 1"
+msgstr "Otsikko 1"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "xLarge"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Block template"
+msgstr "Lohkosivupohja"
+
+#~ msgctxt "theme UI"
+#~ msgid "(opens in new window)"
+#~ msgstr "(avautuu uuteen ikkunaan)"
+
+#~ msgctxt "theme UI"
+#~ msgid "Opens in new window"
+#~ msgstr "Avautuu uuteen ikkunaan"
+
+#~ msgctxt "Template part name"
+#~ msgid "Header"
+#~ msgstr "Ylätunniste"
+
+#~ msgctxt "Template part name"
+#~ msgid "Footer"
+#~ msgstr "Alatunniste"
+
+#~ msgctxt "admin UI: block pattern title"
+#~ msgid "Example Post header"
+#~ msgstr "Malli artikkelin yläosa"
+
+#~ msgctxt "admin UI: block pattern description"
+#~ msgid "Example of custom block pattern."
+#~ msgstr "Esimerkki lohkomallista."
+
+#, php-format
+#~ msgctxt "theme UI"
+#~ msgid "Posted on %s"
+#~ msgstr "Julkaistu %s"
+
+#~ msgctxt "admin UI: block pattern title"
+#~ msgid "Custom block pattern"
+#~ msgstr "Lohkomalli"
+
+#, php-format
+#~ msgctxt "theme UI"
+#~ msgid "You searched for %s"
+#~ msgstr "Hakusi: %s"
+
+#~ msgctxt "admin: menu name"
+#~ msgid "Primary menu"
+#~ msgstr "Päävalikko"
+
+#~ msgctxt "admin: menu UI"
+#~ msgid "Policy menu"
+#~ msgstr "Selostevalikko"
+
+#~ msgctxt "menu UI: toggle"
+#~ msgid "Expand submenu"
+#~ msgstr "Laajenna alavalikko"
+
+#~ msgctxt "menu UI: toggle"
+#~ msgid "Collapse submenu"
+#~ msgstr "Sulje alivalikko"
+
+#~ msgctxt "menu UI"
+#~ msgid "Primary menu"
+#~ msgstr "Päävalikko"
+
+#~ msgctxt "menu UI"
+#~ msgid "Policy menu"
+#~ msgstr "Selostevalikko"

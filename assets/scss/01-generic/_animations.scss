@@ -1,0 +1,16 @@
+/**
+ * All animations related css here!
+ */
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+#blinker {
+    animation: blinker .75s infinite;
+}
+
+.character {
+    transform: translateY(200px);
+    transition: transform 100ms
+}
