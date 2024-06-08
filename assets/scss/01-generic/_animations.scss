@@ -6,6 +6,18 @@
     50% { opacity: 0; }
 }
 
+@keyframes scroll_left {
+    to {
+        left: -250px;
+    }
+}
+
+@keyframes scroll_right {
+    to {
+        right: -250px;
+    }
+}
+
 #blinker {
     animation: blinker .75s infinite;
 }
