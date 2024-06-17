@@ -10,6 +10,7 @@ module.exports = {
 		'./template-parts/*/*.php',
 		'./templates/*.twig',
 		'./templates/*/*.twig',
+		'./templates/*/*/*.twig',
 		'./assets/js/*.js',
 		'./assets/scss/*/*.scss',
 		'./*.php',

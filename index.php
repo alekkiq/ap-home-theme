@@ -15,4 +15,4 @@
  */
 
   $context = Timber::context();
-  Timber::render("base.twig", $context);
+  Timber::render("page.twig", $context);

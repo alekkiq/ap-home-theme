@@ -5,3 +5,6 @@ yarn.lock
 vendor
 assets/dist/
 .env
+
+# Single file exclusions
+element_ideas.md
