@@ -1,0 +1,36 @@
+{#
+    Infinite scroller element
+
+    Props:
+    items [array]       => The items that appear in the scroller
+    is_images [bool]    => Determines if the scrolling items are images or not
+    direction [string]  => Scrolling direction
+    loop_duration [int] => Loop length in seconds, determines the scrolling speed
+#}
+
+{%
+    set loop_duration, direction = loop_duration ?? "30s", direction ?? "right"
+%}
+
+<div class="scroller-container w-full">
+    <div 
+        style="mask-image: linear-gradient(
+        to left, 
+        rgba(0,0,0,0), 
+        rgba(0,0,0,1) 15%, 
+        rgba(0,0,0,1) 85%, 
+        rgba(0,0,0,0)
+        )"
+        class="scroller-wrapper relative max-h-24 h-24">
+        {% for item in items %}
+            <div 
+                style="animation: {{ loop_duration }}s scroll_{{ direction }} linear infinite; animation-delay: calc({{ loop_duration }}s / {{ loop.length }} * ({{ loop.length }} - {{ loop.index }}) * -1);
+                {{direction}}: calc(200px*{{ loop.length }})" 
+                class="scroller-item item-{{ loop.index }} absolute py-6 px-8 w-full max-w-44 h-full bg-accent flex items-center justify-center">
+                <span>
+                    {{ item }}
+                </span>
+            </div>
+        {% endfor %}
+    </div>
+</div>
