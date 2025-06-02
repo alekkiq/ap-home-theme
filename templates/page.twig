@@ -3,16 +3,18 @@
 {% block content %}
 	<main class="page page-content">
 		{% set words = ["paska", "perse", "pillu", "pornolehti", "vittu", "saatana", "manne", "somali", "huoranpenikka"] %}
-		{#% 
-			include "elements/scroller.twig" 
+		{%
+			include "elements/scroller.twig"
 			with {
-				items: words, 
-				is_images: false, 
+				items: words,
+				is_images: false,
 				direction: "right",
 				loop_duration: 45
-			} 
-		%#}
+			}
+		%}
 
-		{% include "elements/accordion.twig" %}
+		{#% include "elements/accordion.twig" %#}
+
+
 	</main>
 {% endblock %}

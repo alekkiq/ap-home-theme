@@ -6,5 +6,9 @@ vendor
 assets/dist/
 .env
 
+# IDE specific folders
+.idea/
+*.iml
+
 # Single file exclusions
 element_ideas.md

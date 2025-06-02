@@ -7,3 +7,6 @@ import "./a11y.js";
 
 // Animations
 import "./animations.js";
+
+// Vue
+import "./vue.js";

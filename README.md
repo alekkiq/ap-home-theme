@@ -16,6 +16,9 @@ I integrate with Tailwind CSS. Learn <a href="https://tailwindcss.com/docs">how 
 ### Timber/Twig
 I come with Timber installed & pre-configured via a Composer package. The creators of the theme simply loves the Twig template language so much that it had to be bolted on to this theme aswell.
 
+### VueJS
+I also come with VueJS (v.3 and upwards) setup ready for your fancy vue-tastic components
+
 ### Languages
 The theme is essentially setup to work with Wordpress' own i18n system. It also has full support for the popular Polylang plugin, which the creators of this theme heavily recommend for stuff like static string translations & bilingual posts etc.
 
@@ -29,7 +32,7 @@ The theme is essentially setup to work with Wordpress' own i18n system. It also 
 
 ## Getting Started
 1. Clone/copy the whole ap-theme repository to your wp-content/themes/ directory
-2. Run `composer install` to get the necessary composer packages. 
+2. Run `composer install` to get the necessary composer packages.
     - If it starts crying about some version incompatibilities, run it with `--ignore-platform-reqs` and it should give in.
 3. Run `npm install & npm run dev` to install all npm packages & get the initial assets bundled up.
 4. If we are in luck, your site should now show as a totally blank page, with an indication, that the setup was succesful.
@@ -55,7 +58,7 @@ Directory | Contents
 - Setup global settings and styles for block editor. Read details from <a href="https://developer.wordpress.org/block-editor/how-to-guides/themes/theme-json/">Block Editor Handbook</a>.
 
 More reading and examples from Fullsiteediting.com:
-<a href="https://fullsiteediting.com/lessons/creating-theme-json/">Exercise: Creating theme.json</a> and 
+<a href="https://fullsiteediting.com/lessons/creating-theme-json/">Exercise: Creating theme.json</a> and
 <a href="https://fullsiteediting.com/lessons/global-styles/">Global Styles & theme.json</a>
 
 
