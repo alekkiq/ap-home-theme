@@ -19,6 +19,12 @@ I come with Timber installed & pre-configured via a Composer package. The creato
 ### VueJS
 I also come with VueJS (v.3 and upwards) setup ready for your fancy vue-tastic components
 
+### FontAwesome
+By default, FontAwesome is installed and configured for a rich free icon library.
+
+### GSAP
+Since today's websites are often very "lively", I come packaged with Greensock to build your dream animations.
+
 ### Languages
 The theme is essentially setup to work with Wordpress' own i18n system. It also has full support for the popular Polylang plugin, which the creators of this theme heavily recommend for stuff like static string translations & bilingual posts etc.
 
@@ -64,5 +70,3 @@ More reading and examples from Fullsiteediting.com:
 
 ### tailwind.config.js
 - Setup Tailwind CSS related settings. See detailed instructions from <a href="https://tailwindcss.com/docs">Tailwind CSS documentation</a>
-
-

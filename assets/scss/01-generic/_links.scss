@@ -1,0 +1,96 @@
+/**
+	General styling for links.
+ */
+
+.text-link {
+	@apply text-black no-underline relative inline-flex;
+
+	/* Menu item styling. */
+	&.menu-item {
+		@apply text-base font-normal;
+		@apply sm:text-lg lg:text-xl xl:text-huge menu:tracking-wide;
+
+		@apply block px-4 py-2;
+		@apply sm:px-5 sm:py-3;
+		@apply menu:px-6 menu:py-4;
+		@apply lg:px-8;
+
+		@apply flex items-center;
+
+		/* Additional icon styling. */
+		& > .menu-link-icon {
+			@apply transition-opacity duration-300;
+			@apply absolute top-0 bottom-0 -left-1 my-auto h-fit;
+			@apply menu:text-md menu:-left-1 menu:text-base lg:-left-2 lg:text-lg;
+			@apply group-hocus:opacity-80;
+		}
+
+		// Separate styling for dropdown menu & footer links
+		&__mobile,
+		&__footer {
+			@apply w-full px-0;
+
+			& > span {
+				@apply relative block ms-5;
+			}
+
+			& > .menu-link-icon {
+				@apply relative !inset-[initial];
+				@apply lg:text-base;
+			}
+
+			& > span::before {
+				content: '';
+				@apply rounded-full;
+				@apply absolute -bottom-[2px] left-0;
+				@apply bg-current opacity-90;
+				@apply w-4/5 h-[2px];
+				transform: scaleX(0);
+				transform-origin: left;
+				transition: transform 0.25s ease-in-out;
+			}
+			&:hover,
+			&:focus {
+				& > span::before {
+					transform: scale(1);
+				}
+			}
+		}
+
+		&__mobile {
+			@apply text-lg;
+		}
+
+		// Separate styling for footer links
+		&__footer {
+			@apply text-white;
+			@apply text-lg;
+			@apply py-2;
+		}
+	}
+
+	&:hover, &:focus, &:active {
+		@apply no-underline;
+	}
+
+	&.has-animated-underline {
+		@apply transition-colors duration-300;
+
+		&::before {
+			content: '';
+			@apply rounded-full;
+			@apply absolute bottom-[3px] left-1/2 h-[2px];
+			@apply bg-current opacity-90;
+			@apply w-1/2 menu:w-1/3;
+			transform: translateX(-50%) scaleX(0);
+			transform-origin: center;
+			transition: transform 0.25s ease-in-out;
+		}
+
+		&:hover::before,
+		&:focus::before,
+		&.current-page::before {
+			transform: translateX(-50%) scaleX(1);
+		}
+	}
+}

@@ -15,6 +15,8 @@
 	// wp.blocks.unregisterBlockStyle( 'core/button', 'outline' );
 	wp.blocks.unregisterBlockStyle( 'core/quote', 'plain' );
 
+	wp.blocks.registerBlockType('acf/hero');
+
 	/**
 	 * Handle embed block variations.
 	 */
@@ -61,4 +63,3 @@
 	// You may use this to output all blocks that are found (found core and plugin blocks).
 	// console.log( wp.data.select( 'core/blocks' ).getBlockTypes() );
  } );
- 

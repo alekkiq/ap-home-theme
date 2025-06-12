@@ -15,4 +15,7 @@
  */
 
   $context = Timber::context();
-  Timber::render("page.twig", $context);
+  $context['post'] = Timber::get_post();
+  $context['is_front_page'] = is_front_page();
+
+  Timber::render(["index.twig", "page.twig", "single.twig"], $context);

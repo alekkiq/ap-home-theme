@@ -1,4 +1,5 @@
 const _ = require("lodash");
+const plugin = require("tailwindcss/plugin");
 
 module.exports = {
 	// - - - - - - - - - - - - - - -
@@ -8,9 +9,9 @@ module.exports = {
 		'./inc/*/*.php',
 		'./templates/*.php',
 		'./template-parts/*/*.php',
-		'./templates/*.twig',
-		'./templates/*/*.twig',
-		'./templates/*/*/*.twig',
+		'./templates/**/*.twig',
+		'./blocks/*/*.twig',
+		'./blocks/*/*.php',
 		'./assets/js/*.js',
 		'./assets/scss/*/*.scss',
 		'./*.php',
@@ -47,9 +48,13 @@ module.exports = {
 			primary40: 'var(--wp--preset--color--primary-40)',
 			primary20: 'var(--wp--preset--color--primary-20)',
 			secondary: 'var(--wp--preset--color--secondary)',
-			accent: 'var(--wp--preset--color--accent)',
-			accentlight: 'var(--wp--preset--color--accent-light)',
-			accentbright: 'var(--wp--preset--color--accent-bright)'
+			darkpurple: 'var(--wp--preset--color--dark-purple)',
+			darkpurple80: 'var(--wp--preset--color--dark-purple-80)',
+			lightpurple: 'var(--wp--preset--color--light-purple)',
+			gold: 'var(--wp--preset--color--gold)',
+			gold80: 'var(--wp--preset--color--gold-80)',
+			darkwhite: 'var(--wp--preset--color--dark-white)',
+			lavender: 'var(--wp--preset--color--lavender)',
 		},
 		fontFamily: {
 			// Font Family: https://tailwindcss.com/docs/font-family
@@ -57,15 +62,17 @@ module.exports = {
 			main: 'var(--wp--preset--font-family--main-font)',
 			heading: 'var(--wp--preset--font-family--heading-font)',
 			sans: ['Roboto', 'Oxygen-Sans', 'Ubuntu', 'Cantarell', 'Helvetica\\ Neue', 'sans-serif'],
+			highlight: 'var(--wp--preset--font-family--highlight-font)',
 		},
 		fontSize: {
 			// Font Size: https://tailwindcss.com/docs/font-size
-			'sm': '.813rem',
-			'base': '1rem',
-			'md': '1.125rem',
-			'lg': '1.25rem',
-			'xl': '1.5rem',
-			'huge': '2rem',
+			'tiny': 'var(--wp--preset--font-size--tiny)',
+			'sm': 'var(--wp--preset--font-size--small)',
+			'base': 'var(--wp--preset--font-size--normal)',
+			'md': 'var(--wp--preset--font-size--medium)',
+			'lg': 'var(--wp--preset--font-size--large)',
+			'xl': 'var(--wp--preset--font-size--xlarge)',
+			'huge': 'var(--wp--preset--font-size--huge)',
 			'gigantic': '3.375rem',
 		},
 
@@ -117,5 +124,20 @@ module.exports = {
 	// Plugins: https://tailwindcss.com/docs/plugins
 	// - - - - - - - - - - - - - - -
 	plugins: [
+		plugin(function ({ addVariant }) {
+			addVariant('descendants', '& *');
+			addVariant('child', '& > *')
+			addVariant('hocus', ['&:hover', '&:focus', '&:active']);
+			addVariant('group-hocus', [
+				'.group:hover &',
+				'.group:focus &',
+				'.group:active &',
+			]);
+			addVariant('no-animate', ({ modifySelectors }) => {
+				modifySelectors(({ className }) => {
+					return `html.no-animate .${className}`;
+				});
+			});
+		}),
 	]
 };

@@ -1,0 +1,16 @@
+{
+	"name": "acf/hero",
+	"title": "Hero",
+	"description": "A hero block.",
+	"category": "ap-theme",
+	"icon": "cover-image",
+	"keywords": ["hero", "banner"],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "hero.twig"
+	},
+	"supports": {
+		"align": true,
+		"jsx": true
+	}
+}

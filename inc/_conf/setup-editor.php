@@ -178,7 +178,24 @@ function ap_set_default_blocks( $allowed_block_types, $editor_context ) {
 		// phpcs:enable
 	);
 
-	return $allowed_block_types;
+	return array_merge($allowed_block_types, ap_find_acf_blocks());
+}
+
+/**
+ * Find all ACF blocks
+ * @return array
+ */
+function ap_find_acf_blocks() {
+	$blocks_dir = get_template_directory() . '/blocks/';
+	$blocks = [];
+
+	foreach (glob($blocks_dir . '*', GLOB_ONLYDIR) as $dir) {
+		$block_name = basename($dir);
+		// ACF expects block names to be prefixed with "acf/"
+		$blocks[] = 'acf/' . $block_name;
+	}
+
+	return $blocks;
 }
 
 /**
@@ -316,4 +333,3 @@ function ap_set_cap_based_blocks( $allowed_block_types, $editor_context ) {
 
 	return $allowed_block_types;
 }
-

@@ -1,6 +1,8 @@
 const mix = require('laravel-mix');
 const tailwindcss = require('tailwindcss');
+const copyplugin = require('copy-webpack-plugin');
 
+// require('laravel-mix-imagemin');
 
 /**
  * --------------------------------------------------------------------------
@@ -21,6 +23,7 @@ mix
 	.sass('./assets/scss/app.scss', 'css/')
 	.sass('./assets/scss/editor.scss', 'css/')
 	.sass('./assets/scss/overlay-search.scss', 'css/')
+	//.copyDirectory('./assets/webfonts/FontAwesome', 'webfonts/FontAwesome/')
 	.version()
 	.autoload({
 		jquery: ['$', 'global.jQuery', "jQuery", "global.$", "jquery", "global.jquery"]
@@ -95,4 +98,3 @@ function buildSass(dir, dest) {
 //   terser: {}, // Terser-specific options. https://github.com/webpack-contrib/terser-webpack-plugin#options
 //   postCss: [] // Post-CSS options: https://github.com/postcss/postcss/blob/master/docs/plugins.md
 // });
-

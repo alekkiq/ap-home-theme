@@ -14,26 +14,38 @@ Timber::$dirname = [
     ],
 ];
 
-add_filter('timber/context', 'add_to_context');
-
 /**
  * Global Timber context.
  *
+ * Adds common elements to the context all at once.
+ *
  * @param array $context Global context variables.
  */
-function add_to_context($context)
-{
-    // Set all nav menus in context.
-    foreach (array_keys(get_registered_nav_menus()) as $location) {
-        // Bail out if menu has no location.
-        if (!has_nav_menu($location)) {
-            continue;
-        }
-
-        $menu = Timber::get_menu($location);
-
-        $context[$location] = $menu;
+add_filter('timber/context', function ($context) {
+    if (function_exists('pll_current_language')) {
+        $language = pll_current_language();
+    } else {
+        $language = 'en';
     }
-    
-    return $context;
-}
+
+    // 1: Menus
+	$menus = [];
+
+	foreach (array_keys(get_registered_nav_menus()) as $location) {
+		if (has_nav_menu($location)) {
+			$menus[$location] = Timber::get_menu($location);
+		}
+	}
+
+	$context['menus'] = $menus;
+
+    // 2: Options pages
+    $context['footer_options'] = get_fields('footer_options_' . $language);
+
+    // 3: PLL Languages
+    if (function_exists('pll_the_languages')) {
+        $context['languages'] = pll_the_languages(['raw' => 1]);
+    }
+
+	return $context;
+});

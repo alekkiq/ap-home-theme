@@ -9,25 +9,47 @@
 	{# Meta head #}
 	{% include "parts/head.twig" %}
 
-	<body class="body-class {{ body_class }}">
+	<body class="body-class {{ body_class }} bg-lightgray relative">
 		{{ fn('wp_body_open') }}
+		<div class="site-container relative">
+			<div id="site-header" class="header-container w-full fixed top-0 z-50 child:px-5 xl:child:px-0">
+				{% if is_front_page %}
+					{% include "parts/header-front.twig" %}
+				{% else %}
+					{% include "parts/header.twig" %}
+				{% endif %}
+				<div class="header-spacer w-full bg-lightgray relative -z-50"></div>
+			</div>
+{#
+			<div id="side-menu" class="fixed bottom-0 w-full opacity-0 translate-y-[50%] menu:bottom-4 menu:right-4 menu:w-fit lg:bottom-8 lg:right-10 z-10">
+				{% include "parts/side-menu.twig" %}
+			</div>
+#}
+			{# Content block #}
+			<div id="site-content" class="content-wrapper alignfull min-h-[250dvh]">
+				{% block content %}
+					{% include "parts/main.twig" %}
+				{% endblock %}
+			</div>
 
-		{# Global header #}
-		<div id="site-header" class="header-container">
-			{#% include "parts/header.twig" %#}
+			{# Global footer #}
+			<div id="site-footer" class="footer-container align-full">
+				{% include "parts/footer.twig" %}
+			</div>
 		</div>
 
-		{# Content block #}
-		<div id="site-content" class="content-wrapper">
-			{% block content %}
-				{% include "parts/main.twig" %}
-			{% endblock %}
+		{# Background decorations #}
+		<div class="parallax-lines parallax-line-left flex justify-end items-center fixed h-[100dvh] w-full -top-[50dvh] -left-[80dvw] -z-50 overflow-visible rotate-45 descendants:h-[9999px] descendants:bg-darkwhite">
+			<div class="w-8 me-4"></div>
+			<div class="w-16"></div>
+		</div>
+		<div class="parallax-lines parallax-line-right flex justify-end items-center fixed h-[100dvh] w-full -bottom-[20dvh] lg:bottom-[10dvh] right-0 lg:right-[5dvw] -z-50 overflow-visible rotate-45 descendants:h-[9999px] descendants:bg-darkwhite">
+			<div class="w-8 me-4"></div>
+			<div class="w-36 me-4"></div>
+			<div class="w-14"></div>
 		</div>
 
-		{# Global footer #}
-		<div id="site-footer" class="footer-container">
-			{% include "parts/footer.twig" %}
-		</div>
+		{{ fn('wp_footer') }}
 	</body>
 
 </html>

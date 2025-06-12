@@ -8,3 +8,34 @@
 .current_page_parent > a {
 	text-decoration: underline;
 }
+
+/**
+ * Main menu styling
+ */
+.disclosure-menu {
+	& > .mobile-menu-toggle {
+		& > span {
+			@apply transition-all duration-[250ms] ease-in-out;
+		}
+
+		// Menu open state
+		&[aria-expanded="true"] {
+			& > span {
+				&:nth-child(1) {
+					@apply w-0;
+					@apply left-1/2 top-[12px];
+				}
+				&:nth-child(2) {
+					@apply rotate-45;
+				}
+				&:nth-child(3) {
+					@apply -rotate-45;
+				}
+				&:nth-child(4) {
+					@apply w-0;
+					@apply left-1/2 top-[12px];
+				}
+			}
+		}
+	}
+}

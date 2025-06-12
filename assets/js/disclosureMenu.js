@@ -75,17 +75,17 @@ DisclosureNav.prototype.init = function () {
 DisclosureNav.prototype.toggleMenu = function (domNode, show) {
 	if (domNode) {
 		if ( show ) {
+			domNode.classList.remove('hidden');
 			if (  'mobile-menu' === domNode.id ) {
-				domNode.classList.remove('hidden');
+				this.lockScroll();
 			} else {
-				domNode.classList.remove('hidden');
 				domNode.classList.add('show');
 			}
 		} else {
+			domNode.classList.add('hidden');
 			if (  'mobile-menu' === domNode.id ) {
-				domNode.classList.add('hidden');
+				this.unlockScroll()
 			} else {
-				domNode.classList.add('hidden');
 				domNode.classList.remove('show');
 			}
 		}
@@ -218,6 +218,14 @@ DisclosureNav.prototype.handleMenuKeyDown = function (event) {
 		this.controlFocusByKey(event, menuLinks, currentIndex);
 	}
 };
+
+DisclosureNav.prototype.lockScroll = function () {
+	document.body.classList.add('overflow-hidden');
+}
+
+DisclosureNav.prototype.unlockScroll = function () {
+	document.body.classList.remove('overflow-hidden');
+}
 
 // Switch on/off arrow key navigation.
 DisclosureNav.prototype.updateKeyControls = function (useArrowKeys) {

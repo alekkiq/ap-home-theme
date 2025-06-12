@@ -2,6 +2,15 @@
  * All animations related css here!
  */
 
+// No-animate
+html.no-animate {
+	// Add exceptions here
+	& .growing-line {
+		transform: scaleX(1) !important;
+		transition: none !important;
+	}
+}
+
 @keyframes blinker {
     50% { opacity: 0; }
 }
@@ -16,6 +25,24 @@
     to {
         right: -250px;
     }
+}
+
+@keyframes scroll_left {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes scroll_right {
+	from {
+		transform: translateX(-50%);
+	}
+	to {
+		transform: translateX(0);
+	}
 }
 
 #blinker {

@@ -1,0 +1,72 @@
+/**
+	Core styling for buttons.
+
+	templates/elements/button.twig
+ */
+
+@mixin button(
+	$background-color: --wp--preset--color--light-purple,
+	$text-color: var(--wp--preset--color--white),
+	$padding-x: 1rem, $padding-y: 0.5rem, $border-radius: 0.25em,
+	$width: 100%)
+	{
+	$bg-col: $background-color;
+	background-color: var($bg-col);
+	color: $text-color;
+	border-radius: $border-radius;
+	padding-block: $padding-y;
+	padding-inline: $padding-x;
+	width: $width;
+	@apply menu:max-w-fit;
+	@apply cursor-pointer;
+	@apply no-underline hocus:no-underline;
+	@apply flex items-center justify-center gap-x-2;
+
+	@apply font-semibold text-base tracking-wide font-highlight;
+	@apply transition-colors duration-300 ease-in-out;
+
+	&__purple {
+		@apply bg-lightpurple;
+		@apply hocus:bg-opacity-75;
+	}
+
+	& > i.animate {
+		@apply transition-transform duration-300 ease-in-out;
+	}
+
+	&:hover, &:focus, &:active {
+		& > i.animate {
+			@apply translate-x-1;
+		}
+	}
+}
+
+.button,
+.wp-block-button {
+	@include button();
+}
+
+.button-link {
+	@apply menu:px-6 menu:py-4;
+
+	&.animated-hover {
+		@apply transition-all duration-300 ease-in-out;
+
+		&__grow {
+			@apply hocus:scale-105;
+		}
+
+		&__opacity {
+			@apply bg-opacity-90;
+		}
+	}
+
+	&__rounded {
+		@apply rounded-lg;
+	}
+
+	&__purple {
+		@apply bg-lightpurple;
+		@apply text-white;
+	}
+}

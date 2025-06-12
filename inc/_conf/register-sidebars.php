@@ -26,3 +26,50 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Add widgets to Timber context
+ */
+add_action( 'after_setup_theme', function () {
+    add_filter('timber/context', function ($context) {
+        $sidebars_widgets = wp_get_sidebars_widgets();
+        $context['widgets'] = [];
+
+        foreach ($sidebars_widgets as $sidebar_id => $widget_ids) {
+            if ($sidebar_id === 'wp_inactive_widgets' || empty($widget_ids)) continue;
+
+            $context['widgets'][$sidebar_id] = [];
+
+            foreach ($widget_ids as $widget_id) {
+                $widget_object = $GLOBALS['wp_registered_widgets'][$widget_id] ?? null;
+                if (!$widget_object) continue;
+
+                preg_match('/^(.+)-(\d+)$/', $widget_id, $matches);
+                $id_base = $matches[1] ?? null;
+                $number = $matches[2] ?? null;
+
+                $instance_data = get_option("widget_{$id_base}");
+                $instance = $instance_data[$number] ?? [];
+
+                ob_start();
+                the_widget($widget_object['callback'][0]::class, $instance, [
+                    'widget_id'     => $widget_id,
+                    'before_widget' => '',
+                    'after_widget'  => '',
+                    'before_title'  => '',
+                    'after_title'   => '',
+                ]);
+                $rendered = ob_get_clean();
+
+                // Sanitize name (remove number suffix if needed)
+                $name = sanitize_title($widget_id);
+
+                $context['widgets'][$sidebar_id][$name] = $rendered;
+            }
+        }
+
+
+        return $context;
+    });
+
+} );

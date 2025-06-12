@@ -26,10 +26,11 @@ require_once 'inc/_conf/cache-busting.php';     // Purge assets cache in registe
 require_once 'inc/_conf/setup-theme.php';
 require_once 'inc/_conf/setup-editor.php';
 require_once 'inc/_conf/register-pll-strings.php';
-// require_once 'inc/_conf/register-acf-blocks.php';
 require_once 'inc/_conf/register-assets.php';
 require_once 'inc/_conf/register-menus.php';
 require_once 'inc/_conf/register-sidebars.php';
+require_once 'inc/_conf/register-acf-blocks.php';
+require_once 'inc/_conf/register-acf-options-pages.php';
 # require_once 'inc/_conf/register-block-patterns.php';
 # require_once 'inc/_conf/register-block-templates.php';
 
@@ -55,3 +56,9 @@ require_once 'inc/helpers/timber-helpers.php';
  */
 # require_once 'inc/render-block/post-template.php';
 require_once 'inc/render-block/image.php';
+
+/**
+ * Widgets
+ */
+require_once 'inc/widgets/spotify-widget/spotify-widget.php';
+require_once 'inc/widgets/ects-counter/status-counter.php';

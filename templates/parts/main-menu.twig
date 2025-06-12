@@ -1,0 +1,37 @@
+{#
+	The main menu component. Located in the site's header.
+#}
+
+<div id="desktop-menu">
+	<div class="growing-line mx-auto bg-darkgray h-[1px] scale-x-0 w-full origin-center menu:w-[90%]"></div>
+
+	<nav aria-label="{{ esc_x('Primary menu', '') }}">
+		<ul class="mx-0 px-0 py-1 flex justify-around items-center list-none">
+			{% for item in menus.primary_menu.items %}
+				{% if not item.hide_on_header %}
+					<li class="group main-menu-item inline-flex items-center relative">
+						<a
+							href="{{ item.url }}"
+							class="text-link menu-item has-animated-underline {% if item.current %}current-page{% endif %}">
+							{% if item.link_icon %}
+								<i class="menu-link-icon fa-regular fa-xs {{ item.link_icon }}"></i>
+							{% endif %}
+							{{ item.title }}
+						</a>
+					</li>
+				{% endif %}
+			{% endfor %}
+			{% set menu_contact = menus.primary_menu.items|last %}
+			<li class="hidden menu:block">
+				<a href="{{ menu_contact.url }}" class="button button__purple main-menu-item group sm:text-lg lg:text-xl xl:text-huge">
+					{% if menu_contact.link_icon %}
+						<i class="fa-lg fa-solid {{ menu_contact.link_icon|replace({'fa-regular': ''}) }} "></i>
+					{% endif %}
+					{{ menu_contact.title }}
+				</a>
+			</li>
+		</ul>
+	</nav>
+
+	<div class="growing-line mx-auto bg-darkgray h-[1px] scale-x-0 w-full origin-center menu:w-[90%]"></div>
+</div>

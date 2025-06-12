@@ -1,0 +1,25 @@
+{#
+	Global site header element
+#}
+
+<div class="alignfull bg-darkpurple flex items-center justify-start">
+	{% include "parts/language-switcher.twig" %}
+</div>
+
+<!-- a11y skip link -->
+{% include "accessibility/skip-to-content.twig" %}
+
+<header class="alignwide w-full mx-auto column-layout relative !bg-lightgray menu:py-6 menu:gap-y-6" aria-label="{{ esc_x('Site header', 'theme UI: aria landmark') }}">
+	<div id="site-logo" class="py-3">
+		<a href="{{ site.link }}" aria-label="{{ esc_x('Frontpage', '') }}">
+			<div class="w-full mx-auto flex flex-row child:block child:object-contain max-w-[600px]">
+				<img src="{{ theme.link }}/assets/img/logo/logo-icon-svg-cropped.svg" alt="AP - Logo Icon" class="w-[15%]">
+				<img src="{{ theme.link }}/assets/img/logo/logo-only-text.png" alt="AP - Logo Text" class="w-[85%]">
+			</div>
+		</a>
+	</div>
+	<div id="main-menu">
+		{% include "parts/mobile-menu.twig" %}
+		{% include "parts/main-menu.twig" %}
+	</div>
+</header>

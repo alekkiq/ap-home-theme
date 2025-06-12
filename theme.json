@@ -32,6 +32,11 @@
 					"color": "#FAFAFA"
 				},
 				{
+					"name": "Dark white",
+					"slug": "dark-white",
+					"color": "color-mix(in srgb, #fafafa 94.4%, black)"
+				},
+				{
 					"name": "Primary",
 					"slug": "primary",
 					"color": "#0F3052"
@@ -75,6 +80,36 @@
 					"name": "Accent Bright",
 					"slug": "accent-bright",
 					"color": "#ff0800"
+				},
+				{
+					"name": "Dark Purple",
+					"slug": "dark-purple",
+					"color": "#3a0842"
+				},
+				{
+					"name": "Dark Purple 80%",
+					"slug": "dark-purple-80",
+					"color": "color-mix(in srgb, #3a0842 80%, white)"
+				},
+				{
+					"name": "Light purple",
+					"slug": "light-purple",
+					"color": "#592e83"
+				},
+				{
+					"name": "Lavender",
+					"slug": "lavender",
+					"color": "#a678de"
+				},
+				{
+					"name": "Gold",
+					"slug": "gold",
+					"color": "#b28d2f"
+				},
+				{
+					"name": "Gold 80%",
+					"slug": "gold-80",
+					"color": "color-mix(in srgb, #b28d2f 80%, white)"
 				}
 			]
 		},
@@ -362,12 +397,112 @@
 					"fontFamily": "Roboto\\ Mono, Oxygen-Sans, Ubuntu, Cantarell, Helvetica\\ Neue, sans-serif",
 					"name": "Mono Font",
 					"slug": "mono-font"
+				},
+				{
+					"fontFace": [
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Font Awesome 6 Free",
+							"fontStretch": "100",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/FontAwesome/fa-regular-400.woff2"
+							]
+						},
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Font Awesome 6 Free",
+							"fontStretch": "100",
+							"fontStyle": "normal",
+							"fontWeight": "900",
+							"src": [
+								"file:./assets/webfonts/FontAwesome/fa-solid-900.woff2"
+							]
+						},
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Font Awesome 6 Brands",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/FontAwesome/fa-brands-400.woff2"
+							]
+						}
+					],
+					"fontFamily": "Font Awesome 6 Free",
+					"name": "Font Awesome 6 Free",
+					"slug": "fa6-free"
+				},
+				{
+					"fontFace": [
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Space Grotesk",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "300",
+							"src": [
+								"file:./assets/webfonts/Space_Grotesk/static/SpaceGrotesk-Light.ttf"
+							]
+						},
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Space Grotesk",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"src": [
+								"file:./assets/webfonts/Space_Grotesk/static/SpaceGrotesk-Regular.ttf"
+							]
+						},
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Space Grotesk",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"src": [
+								"file:./assets/webfonts/Space_Grotesk/static/SpaceGrotesk-Medium.ttf"
+							]
+						},
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Space Grotesk",
+							"fontStretch": "normal",
+							"fontStyle": "normal",
+							"fontWeight": "600",
+							"src": [
+								"file:./assets/webfonts/Space_Grotesk/static/SpaceGrotesk-SemiBold.ttf"
+							]
+						},
+						{
+							"fontDisplay": "auto",
+							"fontFamily": "Space Grotesk",
+							"fontStretch": "normal",
+							"fontStyle": "bold",
+							"fontWeight": "700",
+							"src": [
+								"file:./assets/webfonts/Space_Grotesk/static/SpaceGrotesk-Bold.ttf"
+							]
+						}
+					],
+					"fontFamily": "Space\\ Grotesk, Poppins, Montserrat, Oxygen-Sans, Ubuntu, Cantarell, Helvetica\\ Neue, sans-serif",
+					"name": "Highlight Font (Space Grotesk)",
+					"slug": "highlight-font"
 				}
 			],
 			"fontSizes": [
 				{
 					"fluid": false,
-					"size": "0.813rem",
+					"size": "0.75rem",
+					"slug": "tiny",
+					"name": "Tiny"
+				},
+				{
+					"fluid": false,
+					"size": "0.875rem",
 					"slug": "small",
 					"name": "Small"
 				},
@@ -406,8 +541,8 @@
 				},
 				{
 					"fluid": {
-						"min": "1.5rem",
-						"max": "2rem"
+						"min": "1.4rem",
+						"max": "1.75rem"
 					},
 					"size": "2rem",
 					"slug": "huge",
@@ -446,7 +581,7 @@
 			"core/button": {
 				"color": {
 					"palette": [
-						
+
 					]
 				},
 				"typography": {
@@ -510,9 +645,7 @@
 			},
 			"h3": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--main-font)",
-					"fontSize": "var(--wp--preset--font-size--xlarge)",
-					"fontWeight": 400
+					"fontSize": "var(--wp--preset--font-size--xlarge)"
 				}
 			},
 			"h4": {

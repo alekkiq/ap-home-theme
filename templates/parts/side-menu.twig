@@ -1,0 +1,18 @@
+<div class="flex w-full">
+	<nav aria-label="{{ esc_x('Side menu', '') }}" class="w-full">
+		<ul class="mx-0 px-0 flex justify-between items-center w-full list-none">
+			{% for item in menus.side_menu.items %}
+				<li class="group relative inline-flex items-center justify-center w-full">
+					<a
+						href="{{ item.url }}"
+						class="button-link button-link__purple animated-hover animated-hover__grow !text-white w-full menu:w-fit px-4 py-1 menu:px-6 menu:rounded-md">
+						{% if item.link_icon %}
+							<i class="fa-lg {{ item.link_icon }} transition-colors duration-300 relative -left-2 top-[1px] group-hocus:text-gold80"></i>
+						{% endif %}
+						{{ item.title }}
+					</a>
+				</li>
+			{% endfor %}
+		</ul>
+	</nav>
+</div>

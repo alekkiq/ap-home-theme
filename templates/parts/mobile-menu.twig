@@ -1,0 +1,46 @@
+{#
+    Mobile menu (Hamburger)
+#}
+
+<div id="hamburger-menu" class="disclosure-menu ps-2 py-2 !hidden" style="opacity: 0;">
+    <button id="dropdown-toggle" class="mobile-menu-toggle menu-burger group relative w-7 h-5 child:bg-darkgray child:h-[2px] child:block child:absolute child:right-0 child:rounded-full" aria-label="{{ esc_x('Open navigation', 'ap-theme') }}" aria-expanded="false">
+        {# Animated in _menus.scss #}
+        <span class="w-3/5 top-0"></span>
+        <span class="w-full top-[10px]"></span>
+        <span class="w-full top-[10px]"></span>
+        <span class="w-4/5 top-[20px]"></span>
+    </button>
+    <div id="mobile-menu" class="hidden pb-8 flex flex-col justify-between px-4 absolute left-0 right-0 top-[100%] z-50 w-[100dvw] h-[calc(100dvh-100%)] bg-lightgray">
+        <nav aria-label="{{ esc_x('Primary menu', '') }}" class="">
+            <div aria-hidden="true" class="growing-line origin-center my-1 w-full h-[1px] bg-darkgray"></div>
+            <ul class="px-1 py-2 list-none">
+                {% for item in menus.primary_menu.items %}
+                    {% if not item.hide_on_header %}
+                        <li class="dropdown-item group mb-1 w-full flex items-center relative">
+                            <a
+                                href="{{ item.url }}"
+                                class="text-link menu-item menu-item__mobile {% if item.current %}current-page{% endif %}"
+                            >
+                                {% if item.link_icon %}
+                                    <i class="menu-link-icon fa-regular fa-xs {{ item.link_icon }}"></i>
+                                {% endif %}
+                                <span>{{ item.title }}</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                <div aria-hidden="true" class="growing-line origin-center mt-5 mb-6 w-full h-[1px] bg-darkgray"></div>
+                {% set menu_contact = menus.primary_menu.items|last %}
+                <li>
+                    <a href="{{ menu_contact.url }}" class="button button__purple group">
+                        {% if menu_contact.link_icon %}
+                            <i class="fa-lg fa-solid {{ menu_contact.link_icon|replace({'fa-regular': ''}) }} "></i>
+                        {% endif %}
+                        {{ menu_contact.title }}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <img class="mt-6 py-6 opacity-25" src="{{ theme.link }}/assets/img/logo/logo-only-text.png" alt="AP - Text only logo" loading="lazy" decoding="async">
+    </div>
+</div>

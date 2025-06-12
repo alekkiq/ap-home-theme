@@ -1,0 +1,20 @@
+/**
+ * Block: Heading.
+ *
+ * Consists of all Heading-specific stylings.
+ */
+
+// Wavy underline decoration
+.decorated-heading {
+	@apply relative w-fit;
+	@apply underline decoration-wavy underline-offset-[0.45rem] decoration-[2px];
+	@apply mb-5;
+	@apply font-medium;
+
+	&::after {
+		content: '';
+		@apply absolute -bottom-[0.5rem] right-0 z-10;
+		@apply bg-[var(--bg-col)];
+		@apply w-1/3 h-[0.5rem];
+	}
+}

@@ -8,31 +8,23 @@
     loop_duration [int] => Loop length in seconds, determines the scrolling speed
 #}
 
-{%
-    set loop_duration, direction = loop_duration ?? "30s", direction ?? "right"
-%}
+{% set direction, speed = direction ?? "right", speed ?? 1 %}
 
-<div class="scroller-container w-full max-w-screen-xl mx-auto">
-    <div
-        style="mask-image: linear-gradient(
-        to left,
-        rgba(0,0,0,0),
-        rgba(0,0,0,1) 15%,
-        rgba(0,0,0,1) 85%,
-        rgba(0,0,0,0)
-        )"
-        class="scroller-wrapper relative h-24">
-        {% for item in items %}
-            <div
-                style="
-					animation: {{ loop_duration }}s scroll_{{ direction }} linear infinite;
-					animation-delay: calc({{ loop_duration }}s / {{ loop.length }} * ({{ loop.length }} - {{ loop.index }}) * -1);
-                	{{direction}}: calc(200px*{{ loop.length }})"
-                class="scroller-item item-{{ loop.index }} absolute py-6 px-8 w-fit h-full flex items-center justify-center text-xl font-bold">
-                <span>
-                    {{ item }}
-                </span>
-            </div>
-        {% endfor %}
-    </div>
+<div class="w-full max-w-full mx-auto overflow-hidden"
+	 style="
+		 mask-image: linear-gradient(
+			to left,
+			rgba(0,0,0,0),
+			rgba(0,0,0,1) 22.5%,
+			rgba(0,0,0,1) 77.5%,
+			rgba(0,0,0,0));">
+	<div class="flex w-max" style="animation: {{ (30 / speed)|round(2) }}s scroll_{{ direction }} linear infinite backwards;">
+		{% for i in 1..2 %}
+			{% for item in items|shuffle %}
+				<div class="p-4 menu:p-6 min-w-max flex items-center justify-center text-xl font-bold uppercase tracking-wide">
+					{{ item }}
+				</div>
+			{% endfor %}
+		{% endfor %}
+	</div>
 </div>

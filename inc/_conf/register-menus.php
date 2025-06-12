@@ -15,13 +15,46 @@ add_action(
 	function() {
 		register_nav_menus(
 			array(
-				'primary_menu'   => _x( 'Primary menu', 'admin UI: menu name', 'ap' ),
-				'policy_menu'    => _x( 'Policy menu', 'admin UI: menu UI', 'ap' ),
+				'primary_menu'   	=> _x( 'Primary menu', 'admin UI: menu name', 'ap' ),
+				'policy_menu'    	=> _x( 'Policy menu', 'admin UI: menu UI', 'ap' ),
+				'side_menu'		 	=> _x( 'Side menu', 'admin UI: menu UI', 'ap' ),
+				'socials_menu'		=> _x( 'Socials menu', 'admin UI: menu UI', 'ap' ),
 			)
 		);
 	}
 );
 
+/**
+ * Add multilingual menus to Timber context respectively.
+ */
+add_action( 'after_setup_theme', function() {
+	if ( ! function_exists( 'pll_current_language' ) || ! function_exists( 'pll_get_term' ) ) {
+		return;
+	}
+
+	add_filter( 'timber/context', function( $context ) {
+		$current_lang = pll_current_language();
+		$locations = get_nav_menu_locations();
+
+		foreach ( $locations as $location_slug => $base_menu_term_id ) {
+			if ( ! $base_menu_term_id ) {
+				continue;
+			}
+
+			$translated_menu_term_id = pll_get_term( $base_menu_term_id, $current_lang );
+
+			if ( $translated_menu_term_id && ! is_wp_error( $translated_menu_term_id ) ) {
+				$menu_id_to_load = $translated_menu_term_id;
+			} else {
+				$menu_id_to_load = $base_menu_term_id;
+			}
+
+			$context[ $location_slug ] = Timber::get_menu( $menu_id_to_load );
+		}
+
+		return $context;
+	} );
+} );
 
 /**
  * Add custom classes to all <a> elements in wp_nav_menu() menus.

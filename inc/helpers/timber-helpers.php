@@ -13,6 +13,11 @@ function add_custom_twig_function($twig) {
     
     // Add polylang translator for pll string translations
     $twig->addFunction(new \Twig\TwigFunction('pll', 'translate_polylang_string'));
+
+    // Native Wordpress i18n functions
+    //$twig->addFunction( new \Twig\TwigFunction( '__', '__' ) );
+    //$twig->addFunction( new \Twig\TwigFunction( '_e', '_e' ) );
+    //$twig->addFunction( new \Twig\TwigFunction( '_x', '_x' ) );
     
     return $twig;
 }
@@ -23,7 +28,7 @@ function add_custom_twig_function($twig) {
  * 
  */
 
-function esc_x($text, $context, $domain = 'ap') {
+function esc_x($text, $context, $domain = 'ap-theme') {
     return esc_html_x($text, $context, $domain);
 }
 
