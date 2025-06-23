@@ -2,21 +2,31 @@
  * Javascript for splitting a certain text into
  * multiple elements based on characters.
  * 
- * @param {String} elementId Element which text we wish to split
+ * @param {HTMLElement} domNode Element which text we wish to split
  * @param {Number} lines Amount of lines to split the text onto
  * @param {Object} words Word split properties
  */
 
-export const SplitText = function (elementId, lines = 1, {hasWords = false, separator = ''} = {}) {
-    this.elementId = elementId;
+export const SplitText = function (domNode, lines = 1, {hasWords = false, separator = ''} = {}) {
+    this.element = domNode;
     this.lines = lines;
     this.wordOptions = {
         hasWords: hasWords,
         separator: separator
     };
-    this.element = document.getElementById(elementId);
     this.originalText = this.element ? this.element.textContent : '';
 };
+
+/* Initialize Splittext elements */
+window.addEventListener('load', function(event) {
+    const splitTextElements = document.querySelectorAll('.splittext');
+    const splitTexts = [];
+
+    for (let i = 0; i < splitTextElements.length; i++) {
+        splitTexts[i] = new SplitText(splitTextElements[i]);
+        splitTexts[i].init();
+    }
+}, false);
 
 /**
  * Initiate the splittext.
@@ -24,7 +34,7 @@ export const SplitText = function (elementId, lines = 1, {hasWords = false, sepa
  */
 SplitText.prototype.init = function () {
     if (! this.element) {
-        console.warn(`SplitText: Element #${this.elementId} was not found on the DOM. Aborting`);
+        console.warn(`SplitText: Element #${this.element} was not found on the DOM. Aborting`);
         return;
     }
 
@@ -74,7 +84,6 @@ SplitText.prototype.split = function (text) {
         }
     }
 
-    // console.log(handledText)
     return handledText;
 };
 

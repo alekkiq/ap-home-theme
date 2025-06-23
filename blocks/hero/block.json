@@ -7,7 +7,7 @@
 	"keywords": ["hero", "banner"],
 	"acf": {
 		"mode": "preview",
-		"renderTemplate": "hero.twig"
+		"renderCallback": "acf_block_render_callback"
 	},
 	"supports": {
 		"align": true,

@@ -41,4 +41,12 @@ function setupDetails() {
 			}
 		})
 	});
+
+	document.addEventListener('click', event => {
+		details.forEach(detail => {
+			if (detail.open && !detail.contains(event.target)) {
+				detail.removeAttribute('open'); // Triggers toggle event
+			}
+		});
+	});
 }

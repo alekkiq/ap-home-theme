@@ -1,0 +1,11 @@
+{# Reusable search form #}
+<form id="search-form" role="search" action="{{ site.url }}" class="form-styling py-8">
+    <label>
+        <span class="text-huge font-semibold mb-4 text-center"><i class="fa-solid fa-circle-info fa-base me-3 text-darkgray" aria-hidden="true"></i>{{ esc_x('Search from the site', 'ap-theme') }}</span>
+        <input name="s" value="{{ search_query }}" type="search" placeholder="{{ esc_x('Enter your search', 'ap-theme') }}">
+    </label>
+    <button class="button button__purple" type="submit">
+        {{ esc_x('Search', 'ap-theme') }}
+        <i class="fa-solid fa-magnifying-glass fa-base"></i>
+    </button>
+</form>

@@ -13,8 +13,8 @@
 
 	&::after {
 		content: '';
-		@apply absolute -bottom-[0.5rem] right-0 z-10;
+		@apply absolute -bottom-[0.95rem] right-0 z-10;
 		@apply bg-[var(--bg-col)];
-		@apply w-1/3 h-[0.5rem];
+		@apply w-1/3 h-4;
 	}
 }

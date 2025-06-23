@@ -262,6 +262,9 @@ Add the correct display in Chrome and Safari.
 summary {
   display: list-item;
 }
+summary::-webkit-details-marker {
+  display: none;
+}
 
 /*
 Removes the default spacing and border for appropriate elements.

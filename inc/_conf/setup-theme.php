@@ -134,3 +134,34 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Customize the login page.
+ */
+add_action(
+    'login_head',
+    function() {
+        echo
+        '<style type="text/css">
+            .login h1 a {
+                background-image: none,url("'. get_stylesheet_directory_uri() .'/assets/img/logo/logo-primary.svg");
+                background-size: contain;
+                background-position: center top;
+                background-repeat: no-repeat;
+                color: #3c434a;
+                font-size: 20px;
+                font-weight: 400;
+                line-height: 1.3;
+                margin: 0 auto 24px;
+                padding: 0;
+                text-decoration: none;
+                width: 100%;
+                height: 200px;
+                text-indent: -9999px;
+                outline: 0;
+                overflow: hidden;
+                display: block;
+            }
+        </style>';
+    }
+);

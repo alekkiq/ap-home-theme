@@ -19,13 +19,44 @@ add_filter('block_categories_all', function ($categories) {
 
 add_action('init', 'register_acf_blocks');
 function register_acf_blocks() {
-	$blocks_dir = get_template_directory() . '/blocks/';
+    foreach ($blocks = new DirectoryIterator( get_template_directory() . '/blocks' ) as $item) {
+        if ($item->isDir() && !$item->isDot()
+            && file_exists($item->getPathname() . '/block.json')
+        ) {
+            register_block_type($item -> getPathname());
+        }
+    }
+}
 
-	foreach (glob($blocks_dir . '*', GLOB_ONLYDIR) as $block_path) {
-		if (file_exists($block_path . '/block.json')) {
-		 	register_block_type($block_path);
-		}
-	}
+/**
+ * Render callback to prepare and display a registered block using Timber.
+ *
+ * @param    array    $attributes The block attributes.
+ * @param    string   $content The block content.
+ * @param    bool     $is_preview Whether or not the block is being rendered for editing preview.
+ * @param    int      $post_id The current post being edited or viewed.
+ * @param    WP_Block $wp_block The block instance (since WP 5.5).
+ */
+function acf_block_render_callback($attributes, $content = '', $is_preview = false, $post_id = 0, $wp_block = null) {
+    // Create the slug of the block using the name property in the block.json.
+    $slug = str_replace( 'acf/', '', $attributes['name'] );
+
+    $context = Timber::context();
+    $context['attributes'] = $attributes;
+    $context['fields'] = get_fields();
+    $context['is_preview'] = $is_preview;
+
+    /**
+     * Allow block-specific logic to manipulate context.
+     * Add a filter like: acf/block_context/{block-slug}
+     */
+    $context = apply_filters("acf/block_context/{$slug}", $context, $attributes, $is_preview, $post_id);
+
+    // Render the block.
+    Timber::render(
+        'blocks/' . $slug . '/' . $slug . '.twig',
+        $context
+    );
 }
 
 /*

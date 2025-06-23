@@ -1,25 +1,25 @@
 {#
 	Language switcher.
 
-	The languages are found in a context variable "languages"
+	The array of languages is found in a context variable "languages"
 #}
 
-<nav class="alignwide w-full flex items-center gap-x-1" aria-label="{{ esc_x('Language selector', '') }}">
+<nav class="w-full flex items-center gap-x-1 menu:gap-x-3" aria-label="{{ esc_x('Language selector', 'ap-theme') }}">
 	<div aria-hidden="true">
-		<i class="fa-solid fa-globe fa-sm text-darkwhite"></i>
+		<i class="fa-solid fa-globe fa-base my-auto text-darkwhite"></i>
 	</div>
 	<ul class="flex items-center">
 		{% for lang in languages %}
 			<li>
 				<a
 					href="{{ lang.url }}"
-					title="{{ lang.name }}{% if lang.slug == fn('pll_current_language') %} - {{ esc_x('Current language', '') }}{% endif %}"
-					class="block has-main-font-font-family py-[2px] menu:px-3 min-w-11 text-sm lg:text-lg text-white text-center uppercase font-semibold tracking-wider no-underline transition-colors duration-300 hocus:no-underline hocus:bg-darkpurple80 shrink-padding">
+					title="{{ lang.name }}{% if lang.slug == fn('pll_current_language') %} - {{ esc_x('Current language', 'ap-theme') }}{% endif %}"
+					class="block has-main-font-font-family py-1 px-1 min-w-12 text-sm lg:text-lg text-white text-center uppercase font-semibold tracking-wider no-underline transition-colors duration-300 hocus:no-underline hocus:bg-darkpurple80 shrink-padding">
 					{{ lang.slug }}
 				</a>
 			</li>
 			{% if not loop.last %}
-				<span class="text-white font-thin lg:mx-2">|</span>
+				<span aria-hidden="true" class="text-white font-thin menu:mx-1 lg:mx-2 pointer-events-none">|</span>
 			{% endif %}
 		{% endfor %}
 	</ul>

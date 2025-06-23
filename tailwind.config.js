@@ -31,7 +31,7 @@ module.exports = {
 			'md': '1024px',
 			'lg': '1280px',
 			'xl': '1624px',
-			'menu': '992px' // If you change this, update value also to to /assets/js/discloserMenu.js.
+			'menu': '992px' // If you change this, update value also to /assets/js/discloserMenu.js.
 
 		},
 		colors: {
@@ -41,6 +41,7 @@ module.exports = {
 			black: 'var(--wp--preset--color--black)',
 			white: 'var(--wp--preset--color--white)',
 			darkgray: 'var(--wp--preset--color--darkgray)',
+			gray: 'var(--wp--preset--color--gray)',
 			lightgray: 'var(--wp--preset--color--lightgray)',
 			primary: 'var(--wp--preset--color--primary)',
 			primary80: 'var(--wp--preset--color--primary-80)',
@@ -50,9 +51,11 @@ module.exports = {
 			secondary: 'var(--wp--preset--color--secondary)',
 			darkpurple: 'var(--wp--preset--color--dark-purple)',
 			darkpurple80: 'var(--wp--preset--color--dark-purple-80)',
+			darkpurple20: 'var(--wp--preset--color--dark-purple-20)',
 			lightpurple: 'var(--wp--preset--color--light-purple)',
 			gold: 'var(--wp--preset--color--gold)',
 			gold80: 'var(--wp--preset--color--gold-80)',
+			highlightgold: 'var(--wp--preset--color--highlight-gold)',
 			darkwhite: 'var(--wp--preset--color--dark-white)',
 			lavender: 'var(--wp--preset--color--lavender)',
 		},
@@ -73,7 +76,7 @@ module.exports = {
 			'lg': 'var(--wp--preset--font-size--large)',
 			'xl': 'var(--wp--preset--font-size--xlarge)',
 			'huge': 'var(--wp--preset--font-size--huge)',
-			'gigantic': '3.375rem',
+			'gigantic': 'var(--wp--preset--font-size--gigantic)',
 		},
 
 		// - - - - - - - - - - - - - - -
@@ -124,7 +127,7 @@ module.exports = {
 	// Plugins: https://tailwindcss.com/docs/plugins
 	// - - - - - - - - - - - - - - -
 	plugins: [
-		plugin(function ({ addVariant }) {
+		plugin(function ({ addVariant, e }) {
 			addVariant('descendants', '& *');
 			addVariant('child', '& > *')
 			addVariant('hocus', ['&:hover', '&:focus', '&:active']);
@@ -136,6 +139,11 @@ module.exports = {
 			addVariant('no-animate', ({ modifySelectors }) => {
 				modifySelectors(({ className }) => {
 					return `html.no-animate .${className}`;
+				});
+			});
+			addVariant('group-open', ({ modifySelectors, separator }) => {
+				modifySelectors(({ className }) => {
+					return `.group[open] .${e(`group-open${separator}${className}`)}`;
 				});
 			});
 		}),

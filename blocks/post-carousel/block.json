@@ -1,0 +1,16 @@
+{
+  "name": "acf/post-carousel",
+  "title": "Post carousel",
+  "description": "Carousel element displaying posts from a select post type.",
+  "category": "ap-theme",
+  "icon": "cover-image",
+  "keywords": ["posts", "carousel"],
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": true,
+    "jsx": true
+  }
+}

@@ -46,7 +46,7 @@ function ap_the_search_link( $wrap_class = '' ) {
 
 		else :
 
-			// Default theme search buttutton functionality (link to search results page).
+			// Default theme search button functionality (link to search results page).
 			echo sprintf(
 				'<a href="%s" class="%s" aria-label="%s">%s</a>',
 				esc_url( home_url( '/' ) . '?s=+' ), // Href.

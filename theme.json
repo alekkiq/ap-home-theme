@@ -22,6 +22,11 @@
 					"color": "#575757"
 				},
 				{
+					"name": "Gray",
+					"slug": "gray",
+					"color": "color-mix(in srgb, #575757 50%, white)"
+				},
+				{
 					"name": "Light gray",
 					"slug": "lightgray",
 					"color": "#EFEFEF"
@@ -92,6 +97,11 @@
 					"color": "color-mix(in srgb, #3a0842 80%, white)"
 				},
 				{
+					"name": "Dark Purple 20%",
+					"slug": "dark-purple-20",
+					"color": "color-mix(in srgb, #3a0842 20%, white)"
+				},
+				{
 					"name": "Light purple",
 					"slug": "light-purple",
 					"color": "#592e83"
@@ -110,6 +120,11 @@
 					"name": "Gold 80%",
 					"slug": "gold-80",
 					"color": "color-mix(in srgb, #b28d2f 80%, white)"
+				},
+				{
+					"name": "Highlight Gold",
+					"slug": "highlight-gold",
+					"color": "#FFD700"
 				}
 			]
 		},
@@ -550,7 +565,7 @@
 				},
 				{
 					"fluid": {
-						"min": "2.375rem",
+						"min": "2.25rem",
 						"max": "3.375rem"
 					},
 					"size": "3.375rem",

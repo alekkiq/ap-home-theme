@@ -1,0 +1,33 @@
+<div
+    id="{{ attributes.id }}"
+    class="align{{ attributes.align }} w-full max-w-full mx-auto overflow-hidden"
+    style="
+		 mask-image: linear-gradient(
+			to left,
+			rgba(0,0,0,0),
+			rgba(0,0,0,1) 22.5%,
+			rgba(0,0,0,1) 77.5%,
+			rgba(0,0,0,0));">
+    <div
+        class="flex w-max pointer-events-none"
+        style="animation: {{ (30 / fields.speed)|round(2) }}s scroll_{{ fields.direction ? 'right' : 'left'  }} linear infinite backwards;">
+        {% for i in 1..2 %}
+            {% for item in fields.items %}
+                {% if item.image %}
+                    <div class="p-4 flex items-center">
+                        {# TODO Different image sizes support #}
+                        <img
+                            style="filter: grayscale(100%);"
+                            class="w-[64px] menu:w-[86px] h-full object-contain object-center aspect-square"
+                            src="{{ item.image.url }}"
+                            alt="{{ item.image.alt }}">
+                    </div>
+                {% else %}
+                    <div class="p-4 menu:p-6 min-w-max flex items-center justify-center text-xl font-bold uppercase tracking-wide">
+                        {{- item.word -}}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>

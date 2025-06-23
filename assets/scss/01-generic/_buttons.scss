@@ -17,10 +17,14 @@
 	padding-block: $padding-y;
 	padding-inline: $padding-x;
 	width: $width;
+	min-height: 40px;
 	@apply menu:max-w-fit;
 	@apply cursor-pointer;
+	@apply relative;
 	@apply no-underline hocus:no-underline;
-	@apply flex items-center justify-center gap-x-2;
+	@apply flex items-center justify-center gap-x-2 menu:gap-x-4;
+
+	@apply menu:px-6;
 
 	@apply font-semibold text-base tracking-wide font-highlight;
 	@apply transition-colors duration-300 ease-in-out;
@@ -28,6 +32,21 @@
 	&__purple {
 		@apply bg-lightpurple;
 		@apply hocus:bg-opacity-75;
+	}
+
+	&__gold {
+		@apply bg-highlightgold text-black;
+	}
+
+	&__transparent {
+		@apply bg-transparent text-black;
+		padding-block: calc($padding-y - 2px);
+		@apply border-2 border-darkgray;
+	}
+
+	&__pill {
+		@apply rounded-full;
+		@apply gap-x-3;
 	}
 
 	& > i.animate {
@@ -41,32 +60,7 @@
 	}
 }
 
-.button,
+.button, .btn, .button-link,
 .wp-block-button {
 	@include button();
-}
-
-.button-link {
-	@apply menu:px-6 menu:py-4;
-
-	&.animated-hover {
-		@apply transition-all duration-300 ease-in-out;
-
-		&__grow {
-			@apply hocus:scale-105;
-		}
-
-		&__opacity {
-			@apply bg-opacity-90;
-		}
-	}
-
-	&__rounded {
-		@apply rounded-lg;
-	}
-
-	&__purple {
-		@apply bg-lightpurple;
-		@apply text-white;
-	}
 }

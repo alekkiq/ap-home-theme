@@ -12,29 +12,29 @@
 	<body class="body-class {{ body_class }} bg-lightgray relative">
 		{{ fn('wp_body_open') }}
 		<div class="site-container relative">
-			<div id="site-header" class="header-container w-full fixed top-0 z-50 child:px-5 xl:child:px-0">
-				{% if is_front_page %}
-					{% include "parts/header-front.twig" %}
-				{% else %}
-					{% include "parts/header.twig" %}
-				{% endif %}
-				<div class="header-spacer w-full bg-lightgray relative -z-50"></div>
+			<div id="site-header" class="header-container container bg-lightgray w-full fixed top-0 z-50">
+				{% include "parts/header-front.twig" %}
 			</div>
-{#
-			<div id="side-menu" class="fixed bottom-0 w-full opacity-0 translate-y-[50%] menu:bottom-4 menu:right-4 menu:w-fit lg:bottom-8 lg:right-10 z-10">
-				{% include "parts/side-menu.twig" %}
-			</div>
-#}
+			<div class="header-spacer w-full bg-lightgray relative -z-50" aria-hidden="true"></div>
+
 			{# Content block #}
-			<div id="site-content" class="content-wrapper alignfull min-h-[250dvh]">
+			<div id="site-content" class="content-wrapper alignfull mt-10">
 				{% block content %}
 					{% include "parts/main.twig" %}
 				{% endblock %}
 			</div>
 
+			{# Fixed contact button #}
+			<div id="side-menu" class="fixed bottom-0 opacity-0 translate-y-[50%] w-full menu:bottom-4 menu:right-4 menu:w-fit lg:bottom-8 lg:right-10 z-10">
+				{% include "parts/side-menu.twig" %}
+			</div>
+
 			{# Global footer #}
-			<div id="site-footer" class="footer-container align-full">
-				{% include "parts/footer.twig" %}
+			<div id="site-footer" class="footer-container alignfull mt-8">
+				<div class="relative w-full h-8" style="background-image: url('{{ theme.link }}/assets/img/wave.svg'); background-size: contain; background-repeat: repeat-x;"></div>
+				<div class="bg-darkpurple">
+					{% include "parts/footer.twig" %}
+				</div>
 			</div>
 		</div>
 

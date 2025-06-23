@@ -12,9 +12,13 @@
 	max-width: var(--theme--layout--contentSize);
 
 	// 3.4.0: Fix spacing for small screens and 200% font size.
-	width: calc( 100% - ( var(--wp--style--block-gap) * 2 ) ) !important;
+	width: calc( 100% - ( var(--wp--style--block-gap) * 2 ) );
 	margin-left: max( calc((100vw - var(--theme--layout--contentSize)) / 2 ), var(--wp--style--block-gap) );
 	margin-right: max( calc((100vw - var(--theme--layout--contentSize)) / 2 ), var(--wp--style--block-gap) );
+
+	&.ignore-parent {
+		max-width: none !important;
+	}
 }
  
 .alignwide,

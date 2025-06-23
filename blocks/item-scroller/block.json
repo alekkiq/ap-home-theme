@@ -1,0 +1,16 @@
+{
+  "name": "acf/item-scroller",
+  "title": "Item Scroller",
+  "description": "Infinite item scroller",
+  "category": "ap-theme",
+  "icon": "list-view",
+  "keywords": ["scroller"],
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": true,
+    "jsx": true
+  }
+}

@@ -87,7 +87,7 @@ function ap_set_default_blocks( $allowed_block_types, $editor_context ) {
 		'core/missing', // New in core 6.0.
 
 		// Widgets.
-		// 'core/shortcode',
+		'core/shortcode',
 		// 'core/archives',
 		// 'core/calendar', // New in core 5.3.
 		'core/categories',

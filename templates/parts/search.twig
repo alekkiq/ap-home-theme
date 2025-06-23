@@ -1,0 +1,16 @@
+{# Search toggle & form wrapper #}
+
+<div id="main-search" class="py-1">
+    <details id="search-toggle" class="group">
+        <summary class="list-none text-white flex items-center justify-between gap-x-3 cursor-pointer">
+            <span class="has-main-font-font-family text-tiny lg:text-lg uppercase font-semibold tracking-wider">Search</span>
+            <span class="min-w-4">
+                <span class="inline-block group-open:hidden"><i class="fa-solid fa-magnifying-glass fa-base" aria-hidden="true"></i></span>
+                <span class="hidden group-open:inline-block"><i class="fa-solid fa-xmark fa-lg" aria-hidden="true"></i></span>
+            </span>
+        </summary>
+        <div class="alignwide container bg-lightgray absolute mx-auto -right-1/2 -left-1/2 top-[calc(100%_+_3px)] z-50 w-[100dvw] h-max border-b border-lightgray shadow-lg shadow-darkgray">
+            {{ fn("get_search_form") }}
+        </div>
+    </details>
+</div>

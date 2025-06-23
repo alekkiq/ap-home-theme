@@ -75,14 +75,14 @@ DisclosureNav.prototype.init = function () {
 DisclosureNav.prototype.toggleMenu = function (domNode, show) {
 	if (domNode) {
 		if ( show ) {
-			domNode.classList.remove('hidden');
+			domNode.classList.remove('!hidden');
 			if (  'mobile-menu' === domNode.id ) {
 				this.lockScroll();
 			} else {
 				domNode.classList.add('show');
 			}
 		} else {
-			domNode.classList.add('hidden');
+			domNode.classList.add('!hidden');
 			if (  'mobile-menu' === domNode.id ) {
 				this.unlockScroll()
 			} else {

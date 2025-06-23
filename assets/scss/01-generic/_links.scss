@@ -8,7 +8,7 @@
 	/* Menu item styling. */
 	&.menu-item {
 		@apply text-base font-normal;
-		@apply sm:text-lg lg:text-xl xl:text-huge menu:tracking-wide;
+		@apply sm:text-lg menu:tracking-wide;
 
 		@apply block px-4 py-2;
 		@apply sm:px-5 sm:py-3;
@@ -21,7 +21,7 @@
 		& > .menu-link-icon {
 			@apply transition-opacity duration-300;
 			@apply absolute top-0 bottom-0 -left-1 my-auto h-fit;
-			@apply menu:text-md menu:-left-1 menu:text-base lg:-left-2 lg:text-lg;
+			@apply menu:text-md menu:-left-1 menu:text-base;
 			@apply group-hocus:opacity-80;
 		}
 

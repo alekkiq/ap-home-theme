@@ -2,30 +2,167 @@
  * General forms styling.
  * Note: If you want use styles with Gravity Forms, disable its own styles from settings.
  */
- 
-input:not([type='checkbox'], [type='radio'], [type='submit']),
-textarea,
-select {
-	@apply border-2;
-	@apply border-black;
-	@apply py-1;
-	@apply px-2;
-	@apply mb-3;
-	@apply rounded;
-	@apply max-w-full;
+
+@use "mixins";
+
+/**
+ * Common form element mixins
+ */
+@mixin text-input() {
+	min-height: 45px;
+	@apply px-4 py-2;
+	@apply border-2 border-lightpurple rounded-sm;
+	@apply bg-white;
+	@apply relative;
+
+	@apply transition-colors;
+	@apply focus:border-darkpurple;
+
+	&::placeholder {
+		@apply text-sm font-highlight;
+	}
+}
+@mixin select-input() {
+	@include text-input();
+
+	@apply appearance-none cursor-pointer;
+	-webkit-appearance: initial;
+
+	& > option {
+		@apply bg-white;
+		@apply font-highlight;
+		@apply hocus:bg-darkpurple20;
+	}
+}
+@mixin checkbox-input() {
+	@apply appearance-none cursor-pointer relative;
+	@apply shrink-0;
+	@apply h-5 w-5;
+	@apply border-2 border-lightpurple rounded-sm bg-white;
+
+	&::before {
+		content: '';
+		background-image: url('data:image/svg+xml,<svg fill="%232A2A2A" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.285 6.709l-11.32 11.32-5.657-5.656 1.414-1.415 4.243 4.243 9.906-9.906z"/></svg>');
+		@apply absolute inset-0;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: 100%;
+		@apply opacity-0;
+	}
+	&:checked::before {
+		@apply opacity-100;
+	}
+}
+@mixin submit-input() {
+	@include mixins.button();
+}
+@mixin textarea-input() {
+	@include text-input();
+
+	@apply resize-y;
+	margin-block: 0 !important;
+	-webkit-margin-after: 0 !important;
 }
 
-fieldset {
-	@apply mt-3;
+/**
+ * Generalized forms. Use the class "form-styling" on all forms to style accordingly.
+ */
+form.form-styling {
+	label { // Wraps input and label text
+		@apply font-main text-sm;
+		@apply flex flex-col w-full;
+		@apply mb-4;
+	}
+
+	input[type="text"],
+	input[type="search"]{
+		@include text-input();
+	}
+	.submit {
+		@include mixins.button();
+	}
 }
 
-input[type='submit'] {
-	@apply cursor-pointer;
-	@apply bg-primary;
-	@apply border-0;
-	@apply py-3;
-	@apply px-6;
-	@apply my-6;
-	@apply text-white;
-	@apply hover:underline focus:underline;
+/**
+ * CF7 Form styling.
+ */
+
+// All CF7 forms are wrapped in this top-level container.
+.wpcf7 {
+	@apply w-full flex items-center justify-center;
+
+	form.wpcf7-form { // The form element
+		@apply flex flex-col gap-y-3;
+
+		> p {
+			text-indent: 2px;
+		}
+
+		label { // Wraps control wrapper and label text
+			@apply font-main text-sm;
+		}
+		.wpcf7-form-control-wrap { // Wraps each <input> element
+			.wpcf7-form-control { // The <input> element of each control
+				@apply w-full max-w-full;
+
+				&.wpcf7-text,
+				&.wpcf7-textarea,
+				&.wpcf7-select,
+				&.wpcf7-number {
+					@include text-input();
+				}
+				&.wpcf7-textarea {
+					@include textarea-input();
+				}
+				&.wpcf7-select {
+					@include select-input();
+				}
+				&.wpcf7-checkbox, input[type="checkbox"] {
+					@include checkbox-input();
+				}
+				&.wpcf7-acceptance {
+					& > .wpcf7-list-item {
+						& > label {
+							@apply flex items-start gap-x-2 cursor-pointer;
+
+							& > input {
+								@apply mt-[1px];
+							}
+						}
+						@apply m-0;
+					}
+				}
+			}
+			&:has(.wpcf7-select) { // Required for pseudo element in select
+				@apply relative;
+
+				&::after {
+					content: '';
+					background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232A2A2A' stroke-width='1'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+					background-repeat: no-repeat;
+					background-position: center;
+					background-size: cover;
+					@apply h-5 w-5;
+					@apply absolute right-2 top-0 bottom-0 my-auto;
+				}
+			}
+		}
+
+		& .wpcf7-submit {
+			@include mixins.button();
+
+			@apply menu:w-3/4 menu:max-w-none mx-auto mt-3;
+		}
+
+		// Form validation messages
+		& .wpcf7-not-valid-tip {
+			@apply px-4 py-2;
+			@apply bg-white;
+			@apply border-s-2 border-e-2 border-b-2 rounded-b-md border-current;
+		}
+
+		.wpcf7-response-output { // Contains the form response message
+
+		}
+	}
 }

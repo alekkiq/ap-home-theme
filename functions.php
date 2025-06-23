@@ -31,6 +31,7 @@ require_once 'inc/_conf/register-menus.php';
 require_once 'inc/_conf/register-sidebars.php';
 require_once 'inc/_conf/register-acf-blocks.php';
 require_once 'inc/_conf/register-acf-options-pages.php';
+require_once 'inc/_conf/setup-search.php';
 # require_once 'inc/_conf/register-block-patterns.php';
 # require_once 'inc/_conf/register-block-templates.php';
 

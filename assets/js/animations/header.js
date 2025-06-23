@@ -11,55 +11,61 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(Flip);
 
 const headerRoot = document.getElementById("site-header");
-const spacer = headerRoot.querySelector(".header-spacer");
+const spacer = document.querySelector(".header-spacer");
 const dropdownToggle = document.getElementById("dropdown-toggle");
 const dropdownMenu = document.getElementById("mobile-menu");
-function updateSpacerHeight() {
-
-    spacer.style.height = `${Math.ceil(headerRoot.offsetHeight)}px`;
-    spacer.style.marginBlockStart = `-${Math.ceil(headerRoot.offsetHeight)}px`;
-}
+const header = document.querySelector("#site-header header");
+const elements = Array.from(header.children);
+const hamburgerMenu = header.querySelector("#hamburger-menu");
+const desktopMenu = header.querySelector("#desktop-menu");
 
 let isAnimating = false;
 let currentIsScrolled = null;
+let spacerUpdateScheduled = false;
+
+function updateSpacerHeightThrottled() {
+    if (spacerUpdateScheduled) return;
+    spacerUpdateScheduled = true;
+    requestAnimationFrame(() => {
+        const headerHeight = Math.ceil(headerRoot.offsetHeight);
+        spacer.style.height = `${headerHeight}px`;
+        spacerUpdateScheduled = false;
+    });
+}
+
+function isMobile() {
+    return window.matchMedia("(max-width: 992px)").matches;
+}
+
 function flipHeaderLayout(isScrolled) {
+    if (!isMobile()) return;
+
     if (isAnimating || isScrolled === currentIsScrolled) return;
     currentIsScrolled = isScrolled;
     isAnimating = true;
 
-    const header = document.querySelector("#site-header header");
-    const elements = Array.from(header.children);
-    const hamburgerMenu = header.querySelector("#hamburger-menu");
-    const desktopMenu = header.querySelector("#desktop-menu");
-
     const state = Flip.getState(elements);
+    const oldHeight = headerRoot.offsetHeight;
 
-    // TEMP hide the outgoing menu *visually*
-    if (isScrolled) {
-        gsap.set(desktopMenu, { opacity: 0 });
-        desktopMenu.classList.remove("!hidden");
-    } else {
-        gsap.set(hamburgerMenu, { opacity: 0 });
-        hamburgerMenu.classList.remove("!hidden");
+    function setHeaderLayout(isScrolled) {
+        header.classList.toggle("row-layout", isScrolled);
+        header.classList.toggle("column-layout", !isScrolled);
+
+        hamburgerMenu.classList.toggle("!hidden", !isScrolled);
+        desktopMenu.classList.toggle("!hidden", isScrolled);
     }
 
-    // Apply layout classes
-    if (!isScrolled) {
-        header.classList.add("column-layout");
-        header.classList.remove("row-layout");
-        desktopMenu.classList.remove("!hidden");
-        hamburgerMenu.classList.add("!hidden")
-    } else {
-        header.classList.add("row-layout");
-        header.classList.remove("column-layout");
-        hamburgerMenu.classList.remove("!hidden");
-        desktopMenu.classList.add("!hidden");
-    }
+    setHeaderLayout(isScrolled);
+    gsap.set(headerRoot, {});
+
+    const newHeight = headerRoot.offsetHeight;
+
+    setHeaderLayout(isScrolled);
 
     const tl = gsap.timeline({
         onComplete: () => {
             isAnimating = false;
-            updateSpacerHeight();
+            updateSpacerHeightThrottled();
         }
     });
 
@@ -70,6 +76,12 @@ function flipHeaderLayout(isScrolled) {
         stagger: 0.05,
     }));
 
+    tl.fromTo(spacer,
+        { height: oldHeight },
+        { height: newHeight, duration: 0.6, ease: "power2.inOut" },
+        "-=1"
+    );
+
     if (isScrolled) {
         tl.to(desktopMenu, {
             opacity: 0,
@@ -78,7 +90,7 @@ function flipHeaderLayout(isScrolled) {
         }, "-=0.45");
 
         tl.set(hamburgerMenu, { opacity: 0, display: "flex", immediateRender: false });
-        tl.to(hamburgerMenu, { opacity: 1, duration: 0.5 }, "<+0.1");
+        tl.to(hamburgerMenu, { opacity: 1, duration: 0.5 }, "=+0.1");
     } else {
         tl.to(hamburgerMenu, {
             opacity: 0,
@@ -87,19 +99,19 @@ function flipHeaderLayout(isScrolled) {
         }, "-=0.45");
 
         tl.set(desktopMenu, { opacity: 0, display: "block !important", immediateRender: false });
-        tl.to(desktopMenu, { opacity: 1, duration: 0.5 }, "<+0.1");
+        tl.to(desktopMenu, { opacity: 1, duration: 0.5 }, "=+0.1");
     }
 
-    updateSpacerHeight();
-
+    updateSpacerHeightThrottled();
     return tl;
 }
 
 // On load animations
 window.addEventListener("load", () => {
-    // Menu layout shift scrolltrigger
+    // Menu layout shift
+    const scrollTriggerOffset = window.innerHeight * 0.1;
     ScrollTrigger.create({
-        start: "10% top",
+        start: `${scrollTriggerOffset}px top`,
         end: "bottom top",
         toggleActions: "play reverse play reverse",
         onEnter: () => {
@@ -112,8 +124,11 @@ window.addEventListener("load", () => {
 
     // Header animations
     const headerTl = gsap.timeline({
-        onStart: updateSpacerHeight,
+        onStart: updateSpacerHeightThrottled,
+        onComplete: updateSpacerHeightThrottled,
     });
+
+    // gsap.set("header", {backgroundColor: "var(--wp--preset--color--lightgray)"});
 
     headerTl.fromTo("#site-logo",
         {
@@ -154,57 +169,56 @@ window.addEventListener("load", () => {
 });
 
 // Hamburger dropdown animations
-dropdownToggle.addEventListener("click", (event) => {
-    if (dropdownMenu.classList.contains("hidden")) {
-        const dropdownOpenTl = gsap.timeline();
+let menuIsOpen = false;
+let dropdownTl = gsap.timeline({ paused: true, reversed: true });
 
-        dropdownOpenTl.fromTo("#mobile-menu", {
+dropdownTl
+    .fromTo("#mobile-menu", {
             height: 0,
             opacity: 0,
             display: "none",
-        }, {
+        },
+        {
             display: "flex",
             height: "calc(100dvh - 100%)",
             opacity: 1,
-            y: 0,
             duration: 0.4,
             ease: "power2.out"
-        })
-        .fromTo("#mobile-menu .growing-line", {
+        }
+    )
+    .fromTo("#mobile-menu .growing-line", {
             scaleX: 0,
-        } ,{
+        }, {
             scaleX: 1,
             duration: 0.85,
             stagger: 0.4,
             ease: "power2.out"
-        }, "-=0.2")
-        .from(".dropdown-item", {
+        }, "-=0.2"
+    )
+    .from(".dropdown-item", {
             opacity: 0,
             x: 10,
             duration: 0.6,
             stagger: 0.2,
             ease: "power2.out"
-        }, "-=0.85")
-        .fromTo("#mobile-menu > img", {
+        }, "-=0.85"
+    )
+    .fromTo("#mobile-menu > img", {
             opacity: 0,
         }, {
             opacity: 0.25,
             duration: 0.75,
             ease: "power2.out",
-        }, "-=0.1");
-    } else {
-        const dropdownClosedTl = gsap.timeline();
+        }, "-=0.1"
+    );
 
-        dropdownClosedTl.fromTo("#mobile-menu", {
-            y: 0,
-            duration: 0.3,
-            ease: "power2.in",
-        }, {
-            y: -20,
-            height: 0,
-            opacity: 0,
-            duration: 0.3,
-            ease: "power2.in"
-        });
+// Toggle handler
+dropdownToggle.addEventListener("click", () => {
+    if (!menuIsOpen) {
+        dropdownTl.play();
+    } else {
+        dropdownTl.reverse();
     }
+
+    menuIsOpen = !menuIsOpen;
 });

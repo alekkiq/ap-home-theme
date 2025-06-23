@@ -1,0 +1,53 @@
+{#  { fn('var_dump', shown_posts) } #}
+
+<div
+    id="{{ attributes.id }}"
+    class="align{{ attributes.align }}">
+
+    <div class="carousel" data-options="infinite:false,items:5">
+        <div class="carousel-track py-4 flex flex-nowrap gap-x-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none" tabindex="0">
+           {# % for post in shown_posts %}
+               <div class="carousel-item">
+                   {{ post.title }}
+               </div>
+           {% endfor %#}
+           {% for i in 1..5 %}
+               <article
+                   class="carousel-item flex flex-col justify-end aspect-square basis-[80%] grow shrink-0 snap-{% if loop.first %}start{% elseif loop.last %}end{% else%}center{% endif%} relative rounded-md transition-all duration-[250ms] data-[active=true]:scale-105"
+                   style="
+                    background-image: url('https://placehold.co/600x400');
+                    background-size: cover;
+                    background-repeat: no-repeat;
+                    background-position: center center;
+                   ">
+                   <div class="w-full py-4 px-6">
+                       <h3 role="heading" class="has-huge-font-size mb-2 has-highlight-font-font-family">Test project!</h3>
+                       <div class="flex gap-x-2 flex-wrap items-center justify-start child:w-fit">
+                           {% for i in 1..2 %}
+                               <span class="px-4 py-[2px] border-2 border-darkgray rounded-full text-sm uppercase font-semibold">Coding</span>
+                           {% endfor %}
+                       </div>
+                       {# TODO show excerpts (CONDITIONAL) #}
+                   </div>
+               </article>
+           {% endfor %}
+        </div>
+        <div class="carousel-controls mt-6 flex items-center justify-between gap-x-3 child:w-fit">
+            <div class="">
+                <a href="/" class="button button__gold button__pill">
+                    <i class="fa-solid fa-folder-closed fa-base" aria-hidden="true"></i>
+                    <span>{{ esc_x('Show all', 'ap-theme') }}</span>
+                </a>
+            </div>
+            <div class="w-full grow flex flex-col gap-y-[3px]">
+                {% for i in 1..3 %}
+                    <span class="h-[1px] bg-gray"></span>
+                {% endfor %}
+            </div>
+            <div class="flex flex-row items-center justify-between gap-x-2">
+                <button class="carousel-prev button button__purple button__pill " aria-label="{{ esc_x('Previous item', 'ap-theme') }}"><span class="sr-only">{{ esc_x('Previous item', 'ap-theme') }}</span><i class="fa-solid fa-chevron-left fa-base" aria-hidden="true"></i></button>
+                <button class="carousel-next button button__purple button__pill" aria-label="{{ esc_x('Next item', 'ap-theme') }}"><span class="sr-only">{{ esc_x('Next item', 'ap-theme') }}</span><i class="fa-solid fa-chevron-right fa-base" aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

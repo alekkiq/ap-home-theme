@@ -11,6 +11,15 @@ html.no-animate {
 	}
 }
 
+.typewriter::before {
+	content: attr(data-erasechar);
+	animation: blinker 1s step-start infinite;
+	position: absolute;
+	right: -0.5ch;
+	bottom: 0;
+	font-weight: 300;
+}
+
 @keyframes blinker {
     50% { opacity: 0; }
 }
