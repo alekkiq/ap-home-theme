@@ -28,6 +28,34 @@ function add_custom_twig_function($twig) {
  * 
  */
 
+add_filter('timber/context', 'ap_timber_global_context');
+function ap_timber_global_context($context) {
+    $context['is_singular'] = is_singular();
+    $context['is_page'] = is_page();
+    $context['is_home'] = is_home();
+    $context['is_archive'] = is_archive();
+    $context['is_front_page'] = is_front_page();
+
+    $context['is_post'] = is_singular(['post', 'project']);
+
+    if (is_singular(['post', 'project'])) {
+        // Get primary category on posts
+        $primary_category_id = get_post_meta(get_the_ID(), '_yoast_wpseo_primary_category', true);
+        $primary_category = null;
+
+        if ($primary_category_id) {
+            $primary_category = get_category($primary_category_id);
+        }
+
+        $context['primary_category'] = $primary_category;
+
+        // Get author avatar resized
+        $context['author_avatar'] = get_avatar_url(get_the_author_meta('ID'), ['size' => 48]);
+    }
+
+    return $context;
+}
+
 function esc_x($text, $context, $domain = 'ap-theme') {
     return esc_html_x($text, $context, $domain);
 }

@@ -16,24 +16,12 @@ html.no-animate {
 	animation: blinker 1s step-start infinite;
 	position: absolute;
 	right: -0.5ch;
-	bottom: 0;
+	bottom: 0.15ch;
 	font-weight: 300;
 }
 
 @keyframes blinker {
     50% { opacity: 0; }
-}
-
-@keyframes scroll_left {
-    to {
-        left: -250px;
-    }
-}
-
-@keyframes scroll_right {
-    to {
-        right: -250px;
-    }
 }
 
 @keyframes scroll_left {

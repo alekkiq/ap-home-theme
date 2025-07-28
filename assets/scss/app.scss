@@ -27,9 +27,6 @@ $fa-font-path: "/wp-content/themes/base-wp-theme/assets/webfonts/FontAwesome";
 @import '02-components/disclosure-menu';
 @import '02-components/menus';
 
-/* Blocks */
-@import '_blocks/core-heading.scss';
-
 #wpadminbar {
 	display: none !important;
 }

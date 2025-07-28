@@ -16,6 +16,7 @@ import "./animations/typewriter";
 import "./animations/splittext";
 import "./animations/header";
 import "./animations/footer";
+import "./animations/scroll-tracker";
 
 // Gsap animations
 window.addEventListener("load", () => {
@@ -35,33 +36,41 @@ window.addEventListener("load", () => {
 		}
 	});
 
-	// TODO: Fix side menu anims!!!
-	/*gsap.fromTo("#side-menu",
-		{ y: 40, opacity: 0 },
-		{
-			y: 0,
-			opacity: 1,
-			duration: 0.3,
-			ease: "power2.out",
-			scrollTrigger: {
-				trigger: document.body,
-				start: "25% top", // when 25% of the body has scrolled past the top
-				toggleActions: "play none none reverse" // reverse on scroll-up
-			}
-		}
-	);
-
-	gsap.to("#side-menu", {
-		y: 40,
-		opacity: 0,
-		duration: 0.3,
-		ease: "power2.in",
+	gsap.to(".wp-block-separator", {
+		scaleX: 1,
+		duration: 0.8,
+		ease: "power2.out",
 		scrollTrigger: {
-			trigger: "#site-footer", // or "#footer" if you use an ID
-			start: "top bottom", // when the top of footer hits bottom of viewport
-			toggleActions: "play none none reverse"
+			trigger: ".wp-block-separator",
+			start: "top 90%",
+			toggleActions: "play none none none"
 		}
-	});*/
+	});
+
+	// Details dropdown animation
+	document.querySelectorAll("details").forEach((detail) => {
+		const summary = detail.querySelector("summary");
+		const content = detail.querySelector("summary + div");
+
+		// Prevent native toggle
+		summary.addEventListener("click", (e) => {
+			e.preventDefault();
+
+			const isOpen = detail.hasAttribute("open");
+
+			if (isOpen) {
+				gsap.to(content, {
+					height: 0,
+					duration: 0.3,
+					onComplete: () => detail.removeAttribute("open"),
+				});
+			} else {
+				detail.setAttribute("open", "");
+				const height = content.scrollHeight;
+				gsap.fromTo(content, { height: 0 }, { height, duration: 0.3 });
+			}
+		});
+	});
 
 	// If animations are already played, save it to session storage
 	// so it doesn't get played again.

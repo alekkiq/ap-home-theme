@@ -2,5 +2,12 @@
  * Block: Button.
  */
 
-.wp-block-button__link {
+@use "../01-generic/mixins";
+
+.wp-block-button {
+  @apply w-full sm:w-fit;
+
+  &__link {
+    @include mixins.button();
+  }
 }

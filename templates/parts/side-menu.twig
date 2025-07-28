@@ -4,12 +4,12 @@
 			{% for item in menus.side_menu.items %}
 				<li class="group relative inline-flex items-center justify-center w-full">
 					<a
-						href="{{ item.url }}"
+						href="{{- item.url -}}"
 						class="button-link button-link__purple animated-hover animated-hover__grow !text-white w-full menu:w-fit rounded-none menu:rounded-md">
 						{% if item.link_icon %}
-							<i class="fa-lg {{ item.link_icon }} transition-colors duration-300 relative group-hocus:text-gold80"></i>
+							<i class="fa-lg {{- item.link_icon -}} transition-colors duration-300 relative group-hocus:text-gold80"></i>
 						{% endif %}
-						{{ item.title }}
+						{{- item.title -}}
 					</a>
 				</li>
 			{% endfor %}

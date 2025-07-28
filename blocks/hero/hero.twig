@@ -1,14 +1,14 @@
 <div
     id="{{ attributes.id }}"
-    class="align{{ attributes.align }} menu:py-12 grid items-center justify-between gap-x-6 gap-y-10 {% if fields.image %}grid-cols-1 menu:grid-cols-2 py-0{% else %}grid-cols-1 py-4{% endif %}"
+    class="align{{ attributes.align }} menu:py-8 grid items-center justify-between gap-x-6 gap-y-6 {% if fields.image %}grid-cols-1 menu:grid-cols-2 py-0{% else %}grid-cols-1 py-4{% endif %}"
     style="">
 
     <div class="flex flex-col justify-center relative {% if fields.image %}items-center menu:items-start{% else %}items-center{% endif %}">
-        <span class="mb-3 menu:mb-8 uppercase text-sm font-semibold"><i class="fa-sm fa-solid fa-user me-2"></i>Aleksi Putkonen — <span class="underline underline underline-offset-[2px] decoration-[4px] decoration-darkpurple20 cursor-default relative after:content-['and_a_wannabe_designer...'] after:absolute after:inset-0 after:-left-1/2 after:-right-1/2 after:mx-auto after:invisible after:opacity-0 after:-top-[150%] after:normal-case after:bg-lightgray after:h-4 after:w-max after:transition-all after:text-tiny hover:after:visible hover:after:opacity-100">Web Developer</span></span>
+        <span class="hidden menu:block mb-3 menu:mb-8 uppercase text-sm font-semibold"><i class="fa-sm fa-solid fa-user me-2"></i>Aleksi Putkonen — <span class="underline underline underline-offset-[2px] decoration-[4px] decoration-darkpurple20 cursor-default relative after:content-['and_a_wannabe_designer...'] after:absolute after:inset-0 after:-left-1/2 after:-right-1/2 after:mx-auto after:invisible after:opacity-0 after:-top-[150%] after:normal-case after:italic after:bg-lightgray after:h-4 after:w-max after:transition-all after:text-tiny hover:after:visible hover:after:opacity-100">Web Developer</span></span>
 
-        <h1 class="max-w-[584px] mb-12 {% if fields.image %}text-center menu:text-start{% else %}text-center{% endif %}">
+        <h1 class="has-heading-font-font-family max-w-[584px] mb-10 menu:mb-12 {% if fields.image %}text-center menu:text-start{% else %}text-center{% endif %}">
             <span>{{ fields.heading.first_part }}</span><br>
-            <strong data-words="{{ fields.heading.buzzwords }}" data-erasechar="|" class="typewriter min-h-[44px] inline-block align-bottom after:transition-all font-black tracking-wide relative after:absolute after:bottom-[2px] after:left-0 after:right-0 after:mx-auto after:h-5 after:w-full after:bg-darkpurple20 after:z-[-1] after:rounded-md"></strong><br>
+            <strong data-words="{{ fields.heading.buzzwords }}" data-erasechar="|" class="typewriter min-h-[44px] inline-block align-bottom font-black tracking-wide relative after:absolute after:bottom-[2px] after:left-0 after:right-0 after:mx-auto after:h-5 after:w-full after:bg-darkpurple20 after:z-[-1] after:rounded-md"></strong><br>
             {% if fields.heading.last_part %}
                 <span>{{ fields.heading.last_part }}</span>
             {% endif %}
@@ -30,7 +30,7 @@
                     <a
                         href="{{ cta.button.url }}"
                         target="{{ cta.button.target }}"
-                        class="button {% for style in cta.button_style%}{{ style }} {% endfor %} w-full sm:w-fit">
+                        class="button {% for style in cta.button_style %}{{ style }} {% endfor %} w-full sm:w-fit">
                         {% if cta.icon %}
                             <i class="{{ cta.icon }}"></i>
                         {% endif %}
@@ -42,10 +42,13 @@
     </div>
 
     {% if fields.image %}
-        <img
-            src="{{ fields.image.url }}"
-            alt="{{ fields.image.alt }}"
-            style=""
-            class="object-contain block w-3/4 menu:w-full max-w-[488px] mx-auto bg-[black] shadow-md shadow-darkgray aspect-square rounded-full -order-1 menu:order-1">
+        <div class="-order-1 menu:order-1">
+            <span class="block menu:hidden text-center mb-6 menu:mb-8 uppercase text-sm font-semibold"><i class="fa-sm fa-solid fa-user me-2"></i>Aleksi Putkonen — <span class="underline underline underline-offset-[2px] decoration-[4px] decoration-darkpurple20 cursor-default relative after:content-['and_a_wannabe_designer...'] after:absolute after:inset-0 after:-left-1/2 after:-right-1/2 after:mx-auto after:invisible after:opacity-0 after:-top-[150%] after:normal-case after:italic after:bg-lightgray after:h-4 after:w-max after:transition-all after:text-tiny hover:after:visible hover:after:opacity-100">Web Developer</span></span>
+            <img
+                src="{{ fields.image.url }}"
+                alt="{{ fields.image.alt }}"
+                style=""
+                class="object-contain block w-3/4 menu:w-full max-w-[488px] mx-auto bg-[black] shadow-md shadow-darkgray aspect-square rounded-full">
+        </div>
     {% endif %}
 </div>

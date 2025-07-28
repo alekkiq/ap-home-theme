@@ -3,9 +3,49 @@
  */
 
 .wp-block-cover {
-	background-color: var(--wp--preset--color--lightgray);
+	// background-color: var(--wp--preset--color--lightgray);
 	&__inner-container {
 		width: 100% !important; // Override core block style.
 		max-width: var(--theme--layout--wideSize); // Add same value as in theme.json / wideSize.
+	}
+
+	// Style options
+	&.is-style-wavy-edges {
+		@apply relative overflow-visible;
+		@apply my-8;
+		@apply border-y-2 border-[var(--bg-col)];
+
+		// Low opacity logo on background
+		// & .wp-block-cover__background {
+		// 	background-image: url("../../../img/logo/logo-icon-svg-cropped.svg");
+		// 	background-size: contain;
+		// 	background-repeat: no-repeat;
+		// 	background-position: right top;
+		// }
+
+		&::before,
+		&::after {
+			content: '';
+			@apply block w-full h-8;
+			@apply absolute;
+			@apply bg-[var(--bg-col)];
+
+			mask-image: url("../../../img/wave.svg");
+			mask-repeat: repeat-x;
+			mask-size: contain;
+
+			-webkit-mask-image: url("../../../img/wave.svg");
+			-webkit-mask-repeat: repeat-x;
+			-webkit-mask-size: contain;
+		}
+
+		&::before {
+			top: calc(-2rem + 2px);
+		}
+
+		&::after {
+			bottom: calc(-2rem + 2px);
+			@apply rotate-180;
+		}
 	}
 }

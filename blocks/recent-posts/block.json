@@ -1,0 +1,16 @@
+{
+  "name": "acf/recent-posts",
+  "title": "Recent Posts List",
+  "description": "Lists recent posts under the Posts post-type.",
+  "category": "ap-theme",
+  "icon": "welcome-widgets-menus",
+  "keywords": ["posts", "feature", "blog"],
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": true,
+    "jsx": true
+  }
+}

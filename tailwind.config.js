@@ -51,13 +51,17 @@ module.exports = {
 			secondary: 'var(--wp--preset--color--secondary)',
 			darkpurple: 'var(--wp--preset--color--dark-purple)',
 			darkpurple80: 'var(--wp--preset--color--dark-purple-80)',
+			darkpurple60: 'var(--wp--preset--color--dark-purple-60)',
+			darkpurple40: 'var(--wp--preset--color--dark-purple-40)',
 			darkpurple20: 'var(--wp--preset--color--dark-purple-20)',
 			lightpurple: 'var(--wp--preset--color--light-purple)',
+			lightpurple20: 'var(--wp--preset--color--light-purple-20)',
 			gold: 'var(--wp--preset--color--gold)',
 			gold80: 'var(--wp--preset--color--gold-80)',
 			highlightgold: 'var(--wp--preset--color--highlight-gold)',
 			darkwhite: 'var(--wp--preset--color--dark-white)',
 			lavender: 'var(--wp--preset--color--lavender)',
+			red: 'var(--wp--preset--color--red)'
 		},
 		fontFamily: {
 			// Font Family: https://tailwindcss.com/docs/font-family
@@ -95,6 +99,11 @@ module.exports = {
 			gap: {
 				'default': '1.5rem',
 			},
+			width: {
+				'content': 'var(--theme--layout--contentSize)',
+				'wide': 'var(--theme--layout--wideSize)',
+				'ultrawide': 'var(--theme--layout--ultraWideSize)'
+			},
 			minWidth: {
 				// https://tailwindcss.com/docs/min-width
 				'40': '10rem',
@@ -105,6 +114,9 @@ module.exports = {
 				'1/2': '50%',
 				'3/4': '75%',
 				'2xs': '16rem',
+				'content': 'var(--theme--layout--contentSize)',
+				'wide': 'var(--theme--layout--wideSize)',
+				'ultrawide': 'var(--theme--layout--ultraWideSize)'
 			},
 			height: theme => ({
 				// https://sung.codes/blog/2020/02/05/extending-tailwind-css-screen-height-utility/

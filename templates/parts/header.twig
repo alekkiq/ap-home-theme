@@ -1,0 +1,35 @@
+{#
+	Global site header element
+#}
+
+<!-- a11y skip link -->
+{% include "accessibility/skip-to-content.twig" %}
+
+<div class="alignfull container relative top-0 bg-darkpurple">
+	<div class="alignwide flex items-center justify-between min-h-8 child:w-fit child:h-full">
+		{% include "parts/language-switcher.twig" %}
+		{% include "parts/search.twig" %}
+	</div>
+</div>
+
+{% if not is_post %}
+	<div id="scroll-progress" class="!max-w-none !mx-0 h-[3px] bg-lightpurple transition-all duration-100 ease-out relative left-0 will-change-[width]" style="width: 0"></div>
+{% endif %}
+
+<header class="alignwide w-full mx-auto lg:px-0 column-layout menu:gap-y-6 min-h-[70px]" aria-label="{{ esc_x('Site header', 'theme UI: aria landmark') }}" style="background-color: {{ header_bg }}; color: {{ text_col }};">
+	<div id="site-logo" class="py-2 lg:py-3 lg:shrink-0 w-full max-w-[400px]">
+		<a href="{{ site.link }}" aria-label="{{ esc_x('Frontpage', 'ap-theme') }}">
+			<div class="w-full mx-auto flex flex-row menu:gap-x-2 child:block child:object-contain">
+				{% if is_post %}
+					<img src="{{ theme.link }}/assets/img/logo/logo-icon-first-w.png" alt="AP - Logo">
+				{% else %}
+					<img src="{{ theme.link }}/assets/img/logo/logo-icon-first.png" alt="AP - Logo">
+				{% endif %}
+			</div>
+		</a>
+	</div>
+	<div id="main-menu" class="w-full menu:w-fit">
+		{% include "parts/mobile-menu.twig" with {"header_bg": header_bg, "text_col": text_col} %}
+		{% include "parts/main-menu.twig" with {"header_bg": header_bg, "text_col": text_col} %}
+	</div>
+</header>

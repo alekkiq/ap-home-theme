@@ -1,13 +1,13 @@
 {
     "key": "group_6859b7ee6a918",
-    "title": "Post carousel",
+    "title": "Post Carousel",
     "fields": [
         {
-            "key": "field_6859b7f0a8636",
-            "label": "Post type",
-            "name": "post_type_select",
+            "key": "field_685a8d37b156d",
+            "label": "Carousel options",
+            "name": "carousel_options",
             "aria-label": "",
-            "type": "select",
+            "type": "group",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -16,7 +16,141 @@
                 "class": "",
                 "id": ""
             },
-            "choices": [],
+            "layout": "row",
+            "sub_fields": [
+                {
+                    "key": "field_685a8d43b156e",
+                    "label": "Item count",
+                    "name": "items",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "Fetches this amount of posts, if there is no manual post selection.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_685a8d6cb156f",
+                                "operator": "!=",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": 5,
+                    "min": 5,
+                    "max": 25,
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "step": 1,
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_685a8d6cb156f",
+                    "label": "Infinite scrolling",
+                    "name": "infinite",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "If selected, the carousel will fetch the 25 latest posts of selected post type and is infinitely scrollable.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1
+                },
+                {
+                    "key": "field_685a8e1fb1570",
+                    "label": "Autoplay",
+                    "name": "autoplay",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "If checked, the carousel will automatically scroll on a set interval.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1
+                },
+                {
+                    "key": "field_685a8e65b1571",
+                    "label": "Autoplay interval",
+                    "name": "interval",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "Sets the autoplay interval in milliseconds. (1s = 1000ms)",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_685a8e1fb1570",
+                                "operator": "==",
+                                "value": "1"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": 5000,
+                    "min": 500,
+                    "max": 10000,
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "step": 500,
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_6859b7f0a8636",
+            "label": "Post type",
+            "name": "post_type_select",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_685a8ecaa4ce0",
+                        "operator": "==empty"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "post": "Post",
+                "page": "Page",
+                "attachment": "Attachment",
+                "project": "Project"
+            },
             "default_value": false,
             "return_format": "value",
             "multiple": 0,
@@ -27,6 +161,82 @@
             "placeholder": "",
             "create_options": 0,
             "save_options": 0
+        },
+        {
+            "key": "field_685a8ecaa4ce0",
+            "label": "Manual post selection",
+            "name": "manual_posts",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6859b7f0a8636",
+                        "operator": "==empty"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Row",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_685a8ed9a4ce1",
+                    "label": "Post",
+                    "name": "selected_post",
+                    "aria-label": "",
+                    "type": "post_object",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": "",
+                    "post_status": [
+                        "publish"
+                    ],
+                    "taxonomy": "",
+                    "return_format": "object",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "bidirectional": 0,
+                    "ui": 1,
+                    "bidirectional_target": [],
+                    "parent_repeater": "field_685a8ecaa4ce0"
+                }
+            ]
+        },
+        {
+            "key": "field_685bb3e5b4440",
+            "label": "Show all button",
+            "name": "show_all_btn",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -47,5 +257,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1750710707
+    "modified": 1753294837
 }

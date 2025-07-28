@@ -55,6 +55,7 @@
 }
 @mixin submit-input() {
 	@include mixins.button();
+	@apply rounded-md;
 }
 @mixin textarea-input() {
 	@include text-input();
@@ -79,7 +80,7 @@ form.form-styling {
 		@include text-input();
 	}
 	.submit {
-		@include mixins.button();
+		@include submit-input();
 	}
 }
 

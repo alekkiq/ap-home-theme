@@ -72,18 +72,8 @@
 					"color": "#A3ABBD"
 				},
 				{
-					"name": "Accent",
-					"slug": "accent",
-					"color": "#4F1F2D"
-				},
-				{
-					"name": "Accent Light",
-					"slug": "accent-light",
-					"color": "#BEA5AA"
-				},
-				{
-					"name": "Accent Bright",
-					"slug": "accent-bright",
+					"name": "Red",
+					"slug": "red",
 					"color": "#ff0800"
 				},
 				{
@@ -97,6 +87,16 @@
 					"color": "color-mix(in srgb, #3a0842 80%, white)"
 				},
 				{
+					"name": "Dark Purple 60%",
+					"slug": "dark-purple-60",
+					"color": "color-mix(in srgb, #3a0842 60%, white)"
+				},
+				{
+					"name": "Dark Purple 40%",
+					"slug": "dark-purple-40",
+					"color": "color-mix(in srgb, #3a0842 40%, white)"
+				},
+				{
 					"name": "Dark Purple 20%",
 					"slug": "dark-purple-20",
 					"color": "color-mix(in srgb, #3a0842 20%, white)"
@@ -104,6 +104,11 @@
 				{
 					"name": "Light purple",
 					"slug": "light-purple",
+					"color": "#592e83"
+				},
+				{
+					"name": "Light purple 20%",
+					"slug": "color-mix(in srgb, #592e83 20%, white)",
 					"color": "#592e83"
 				},
 				{
@@ -179,6 +184,12 @@
 				"vw"
 			]
 		},
+		"border": {
+			"radius": true,
+			"color": true,
+			"style": true,
+			"width": true
+		},
 		"typography": {
 			"dropCap": true,
 			"customFontSize": true,
@@ -188,7 +199,7 @@
 				{
 					"fontFace": [
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -198,7 +209,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto",
 							"fontStretch": "normal",
 							"fontStyle": "italic",
@@ -208,7 +219,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto",
 							"fontStretch": "normal",
 							"fontStyle": "medium",
@@ -218,7 +229,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -235,7 +246,7 @@
 				{
 					"fontFace": [
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Poppins",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -245,7 +256,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Poppins",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -255,7 +266,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Poppins",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -265,7 +276,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Poppins",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -275,7 +286,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Poppins",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -292,7 +303,7 @@
 				{
 					"fontFace": [
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Montserrat",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -302,7 +313,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Montserrat",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -312,7 +323,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Montserrat",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -322,7 +333,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Montserrat",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -332,7 +343,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Montserrat",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -342,7 +353,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Montserrat",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -359,7 +370,7 @@
 				{
 					"fontFace": [
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto Mono",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -369,7 +380,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto Mono",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -379,7 +390,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto Mono",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -389,7 +400,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto Mono",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -399,7 +410,7 @@
 							]
 						},
 						{
-							"fontDisplay": "optional",
+							"fontDisplay": "auto",
 							"fontFamily": "Roboto Mono",
 							"fontStretch": "normal",
 							"fontStyle": "normal",
@@ -538,7 +549,7 @@
 				},
 				{
 					"fluid": {
-						"min": "1rem",
+						"min": "1.125rem",
 						"max": "1.25rem"
 					},
 					"size": "1.25rem",
@@ -547,19 +558,19 @@
 				},
 				{
 					"fluid": {
-						"min": "1.125rem",
-						"max": "1.5rem"
+						"min": "1.325rem",
+						"max": "1.75rem"
 					},
-					"size": "1.5rem",
+					"size": "1.75rem",
 					"slug": "xlarge",
 					"name": "Heading 3"
 				},
 				{
 					"fluid": {
-						"min": "1.4rem",
-						"max": "1.75rem"
+						"min": "1.75rem",
+						"max": "2.25rem"
 					},
-					"size": "2rem",
+					"size": "2.25rem",
 					"slug": "huge",
 					"name": "Heading 2"
 				},
@@ -655,7 +666,8 @@
 			},
 			"h2": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--huge)"
+					"fontSize": "var(--wp--preset--font-size--huge)",
+					"fontWeight": "900"
 				}
 			},
 			"h3": {
@@ -666,7 +678,8 @@
 			"h4": {
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--main-font)",
-					"fontSize": "var(--wp--preset--font-size--large)"
+					"fontSize": "var(--wp--preset--font-size--large)",
+					"fontWeight": "600"
 				}
 			},
 			"h5": {
@@ -703,33 +716,25 @@
 			},
 			"button": {
 				"typography": {
-					"fontSize": "var(--wp--preset--font-size--medium)",
-					"fontWeight": 500
+					"fontFamily": "var(--wp--preset--font-family--highlight-font)"
 				},
 				"border": {
-					"radius": "5em"
 				},
 				"color": {
-					"background": "var(--wp--preset--color--secondary)",
-					"text": "var(--wp--preset--color--black)"
+					"background": "var(--wp--preset--color--light-purple)",
+					"text": "var(--wp--preset--color--white)"
 				},
 				"spacing": {
 					"padding": {
-						"top": "var(--wp--preset--spacing--xs)",
-						"left": "var(--wp--preset--spacing--md)",
-						"bottom": "var(--wp--preset--spacing--xs)",
-						"right": "var(--wp--preset--spacing--md)"
+						"top": "0.5rem",
+						"bottom": "0.5rem",
+						"left": "1rem",
+						"right": "1rem"
 					}
 				},
 				":hover": {
-					"typography": {
-						"textDecoration": "underline"
-					}
 				},
 				":focus": {
-					"typography": {
-						"textDecoration": "underline dashed"
-					}
 				}
 			}
 		},
@@ -739,9 +744,16 @@
 					"blockGap": "1rem"
 				}
 			},
+			"core/spacer": {
+			},
+			"core/heading": {
+				"color": {
+					"background": "transparent"
+				}
+			},
 			"core/cover": {
 				"color": {
-					"text": "var(--wp--preset--color--white)"
+					"text": "var(--wp--preset--color--black)"
 				}
 			},
 			"core/quote": {
@@ -753,6 +765,22 @@
 			"core/columns": {
 				"spacing": {
 					"blockGap": "2rem"
+				}
+			},
+			"core/separator": {
+				"color": {
+					"background": "var(--wp--preset--color--gray)"
+				},
+				"spacing": {
+					"margin": {
+						"top": "2rem",
+						"bottom": "2rem"
+					}
+				},
+				"border": {
+					"top": {
+						"width": "1px"
+					}
 				}
 			},
 			"core/post-title": {

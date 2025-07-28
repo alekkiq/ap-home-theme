@@ -26,6 +26,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@babel/preset-react": "^7.27.1",
     "autoprefixer": "^10.4.2",
     "axios": "^1.6.2",
     "copy-webpack-plugin": "^13.0.0",
@@ -43,8 +44,9 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
+    "alpinejs": "^3.14.9",
     "gsap": "^3.12.5",
-    "sweetalert2": "^11.22.0",
+    "sweetalert2": "^11.6.13",
     "vue": "^3.4.31"
   }
 }

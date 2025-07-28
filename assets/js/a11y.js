@@ -50,3 +50,28 @@ function setupDetails() {
 		});
 	});
 }
+
+/**
+ * Set aria-hidden="true" to decorative icons
+ */
+document.addEventListener('DOMContentLoaded', ariaHideIcons);
+
+function ariaHideIcons() {
+	const faIconSelectors = [
+		'i.fa-solid',
+		'i.fa-regular',
+		'i.fa-brands'
+	];
+
+	const icons = document.querySelectorAll(faIconSelectors.join(','));
+
+	icons.forEach(icon => {
+		// aria-hidden already set, skip
+		if (icon.ariaHidden) return;
+
+		// aria-hidden not wanted, skip
+		if (icon.classList.contains('no-hidden')) return;
+
+		icon.ariaHidden = 'true';
+	});
+}

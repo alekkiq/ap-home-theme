@@ -12,10 +12,65 @@
 	wp.blocks.unregisterBlockStyle( 'core/quote', 'large' );
 	wp.blocks.unregisterBlockStyle( 'core/separator', 'wide' );
 	wp.blocks.unregisterBlockStyle( 'core/separator', 'dots' );
-	// wp.blocks.unregisterBlockStyle( 'core/button', 'outline' );
+	wp.blocks.unregisterBlockStyle( 'core/button', 'outline' );
+	wp.blocks.unregisterBlockStyle( 'core/button', 'fill');
 	wp.blocks.unregisterBlockStyle( 'core/quote', 'plain' );
 
-	wp.blocks.registerBlockType('acf/hero');
+	// Custom block styles
+ 	// CSS for these is located in each block's respective CSS file under scss/_blocks/
+ 	wp.blocks.registerBlockStyle( 'core/cover', {
+		 name: 'wavy-edges',
+		 label: 'Wavy Edges',
+	});
+ 	wp.blocks.registerBlockStyle( 'core/heading', {
+		 name: 'wavy-underline',
+		 label: 'Wavy Underline',
+		 isActive: (attrs) => {
+			 return attrs['style'] === '--bg-col';
+		 }
+	});
+	 wp.blocks.registerBlockStyle( 'core/heading', {
+		 name: 'purple-underline',
+		 label: 'Low opacity purple underline',
+	 });
+	 wp.blocks.registerBlockStyle( 'core/button', {
+		name: 'btn-purple',
+		label: 'Purple button',
+		 default: true,
+	 });
+	 wp.blocks.registerBlockStyle( 'core/button', {
+		 name: 'btn-gold',
+		 label: 'Golden button',
+	 });
+	 wp.blocks.registerBlockStyle( 'core/button', {
+		name: 'btn-pill',
+		label: 'Pill',
+	 });
+
+
+
+	 // Set local css variable to all blocks with bg-color
+	 wp.hooks.addFilter(
+		 'blocks.getSaveElement',
+		 'ap-editor-plugin/add-css-vars',
+		 (element, blockType, attributes) => {
+			 if (attributes.backgroundColor || attributes.overlayColor) {
+				 let bg;
+
+				 if (attributes.overlayColor) bg = attributes.overlayColor;
+				 else if (attributes.backgroundColor) bg = attributes.backgroundColor;
+
+				 return wp.element.cloneElement(element, {
+					 ...element.props,
+					 style: {
+						 ...element.props.style,
+						 '--bg-col': `var(--wp--preset--color--${bg});`,
+					 },
+				 });
+			 }
+			 return element;
+		 }
+	 );
 
 	/**
 	 * Handle embed block variations.

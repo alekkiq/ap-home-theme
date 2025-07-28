@@ -2,52 +2,51 @@
 	Global footer element
 #}
 
-<footer class="w-full container relative text-white" aria-label="{{ esc_x('Site footer', 'theme UI: aria landmark') }}">
+<footer class="w-full container relative text-white" aria-label="{{- esc_x('Site footer', 'theme UI: aria landmark') -}}">
 	<div class="alignwide flex flex-col gap-6 relative menu:flex-row pt-2 pb-4 items-center justify-between menu:px-4 menu:py-6">
 		<!-- footer main area -->
 		<div class="footer-left flex flex-col gap-y-6 menu:basis-1/2 md:basis-[412px] shrink-0 md:shrink-1 grow md:grow-0 menu:gap-y-6">
 			{% if footer_options.primary.image %}
-				<a href="{{ site.link }}" aria-label="{{ esc_x('Front page', 'ap-theme') }}">
-					<img src="{{ footer_options.primary.image.url }}" alt="{{ footer_options.primary.image.alt }}"
+				<a href="{{- site.link -}}" aria-label="{{- esc_x('Frontpage', 'ap-theme') -}}">
+					<img src="{{- footer_options.primary.image.url -}}" alt="{{- footer_options.primary.image.alt -}}"
 					loading="lazy"
 					decoding="async"
 					class="-ms-2">
 				</a>
 			{% endif %}
 			{% if footer_options.primary.text %}
-				<p class="font-light text-sm menu:text-md">{{ footer_options.primary.text }}</p>
+				<p class="font-light text-base menu:text-md">{{- footer_options.primary.text -}}</p>
 			{% endif %}
 			{% if footer_options.primary.show_back_btn %}
-				<button class="button button__purple group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">{{ esc_x('Back to Start', 'ap-theme') }} <i class="animate fa-solid fa-arrow-up rotate-45"></i></button>
+				<button class="button button__purple group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">{{- esc_x('Back to Start', 'ap-theme') -}} <i class="animate fa-solid fa-arrow-up rotate-45"></i></button>
 			{% endif %}
 		</div>
 		<!-- footer menu area -->
 		<div class="w-full md:w-fit grid grid-cols-1 sm:grid-cols-[1fr_3px_1fr] justify-center content-center gap-6 relative lg:gap-x-8 border-t border-white pt-4 menu:border-none menu:pt-0">
 			<div
-				class="footer-img absolute m-auto me-0 menu:mt-auto menu:me-auto menu:ms-[35%] inset-0 w-2/3 menu:w-1/4 h-4/5 bg-transparent opacity-5"
+				class="footer-img absolute m-auto me-4 menu:mt-auto menu:me-auto menu:-ms-[66%] inset-0 w-2/5 menu:w-3/5 h-4/5 bg-transparent opacity-5"
 				aria-hidden="true"
 				style="
-					background-image: url('{{ theme.link }}/assets/img/logo/logo-icon-w-svg-cropped.svg');
-					background-size: 60%;
+					background-image: url('{{- theme.link -}}/assets/img/logo/logo-icon-w-svg-cropped.svg');
+					background-size: contain;
 					background-position: center;
-					background-repeat: no-repeat;
-					">
+					background-repeat: no-repeat;">
 			</div>
 			{% if footer_options.secondary.menu.show_main_menu %}
-				<nav class="footer-right" aria-label="{{ esc_x('Primary menu footer', 'ap-theme') }}">
-					<h3 class="font-medium text-white has-highlight-font-font-family decorated-heading" style="--bg-col: var(--wp--preset--color--dark-purple)">
-						{{ footer_options.secondary.menu.menu_heading }}</h3>
+				<nav class="footer-right" aria-label="{{- esc_x('Primary menu footer', 'ap-theme') -}}">
+					<h3 class="wp-block-heading is-style-wavy-underline font-medium text-white has-highlight-font-font-family !ms-0" style="--bg-col: var(--wp--preset--color--dark-purple)">
+						{{- footer_options.secondary.menu.menu_heading -}}</h3>
 					<ul class="px-1">
 						{% for item in menus.primary_menu.items %}
 							<li class="group flex items-center relative">
 								<a
-									href="{{ item.url }}"
+									href="{{- item.url -}}"
 									class="text-link menu-item menu-item__footer w-full"
 								>
 									{% if item.link_icon %}
 										<i class="menu-link-icon fa-regular fa-xs {{ item.link_icon }}"></i>
 									{% endif %}
-									<span>{{ item.title }}</span>
+									<span>{{- item.title -}}</span>
 								</a>
 							</li>
 						{% endfor %}
@@ -58,10 +57,10 @@
 			<!-- footer widget area -->
 			{% if footer_options.secondary.widget.show_widget %}
 				<div class="footer-right">
-					<h3 class="font-medium text-white has-highlight-font-font-family decorated-heading" style="--bg-col: var(--wp--preset--color--dark-purple)">
-						{{ footer_options.secondary.widget.widget_title }}</h3>
+					<h3 class="wp-block-heading is-style-wavy-underline font-medium text-white has-highlight-font-font-family !ms-0" style="--bg-col: var(--wp--preset--color--dark-purple)">
+						{{- footer_options.secondary.widget.widget_title -}}</h3>
 					<div class="px-1">
-						{{ widgets.footer['status_counter_widget-3'] }}
+						{{- widgets.footer['status_counter_widget-3'] -}}
 					</div>
 				</div>
 			{% endif %}
@@ -72,14 +71,14 @@
 
 	<div class="alignwide grid grid-cols-1 menu:grid-cols-3 items-center justify-between text-center md:text-start gap-y-4 flex-wrap pt-6 pb-8 md:pb-10 md:px-4">
 		{% if footer_options.foot.copyright %}
-			<p class="foot-fade-in text-tiny font-light order-3 menu:order-[0] menu:text-sm">&#169; {{ footer_options.foot.copyright }}</p>
+			<p class="foot-fade-in text-tiny font-light order-3 menu:order-[0] menu:text-sm">&#169; {{- footer_options.foot.copyright -}}</p>
 		{% endif %}
 		{% if footer_options.foot.show_socials %}
 			<ul class="foot-fade-in flex items-center justify-center gap-x-4">
 				{% for item in menus.socials_menu.items %}
 					<li>
-						<a href="{{ item.url }}" target="_blank" rel="noopener" aria-label="Aleksi Putkonen {{ item.title }} profile" class="no-external-indicator text-darkwhite no-underline transition-colors hocus:no-underline hocus:text-lightpurple">
-							<span class="sr-only">{{ item.title }}</span>
+						<a href="{{- item.url -}}" target="_blank" rel="noopener" aria-label="Aleksi Putkonen {{- item.title -}} profile" class="no-external-indicator text-darkwhite no-underline transition-colors hocus:no-underline hocus:text-lightpurple">
+							<span class="sr-only">{{- item.title -}}</span>
 							<i class="{{ item.link_icon }} fa-xl"></i>
 						</a>
 					</li>
@@ -90,7 +89,7 @@
 			<ul class="foot-fade-in flex gap-x-2 justify-center menu:w-fit menu:ms-auto font-light">
 				{% for item in menus.policy_menu.items %}
 					<li>
-						<a href="{{ item.url }}" class="text-white font-light text-tiny menu:text-sm no-underline hocus:underline !decoration-solid">{{ item.title }}</a>
+						<a href="{{- item.url -}}" class="text-white font-light text-tiny menu:text-sm no-underline hocus:underline !decoration-solid">{{- item.title -}}</a>
 					</li>
 					{% if not loop.last %}|{% endif %}
 				{% endfor %}

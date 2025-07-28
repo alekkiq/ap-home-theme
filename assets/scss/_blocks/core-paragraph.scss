@@ -1,0 +1,16 @@
+/**
+ * Block: Paragraph
+ */
+
+.wp-block-paragraph {
+  // Drop cap style
+  &.has-drop-cap {
+    &::first-letter {
+      @apply text-gigantic font-black;
+      @apply italic;
+      @apply pe-1 mt-[0.075ch];
+      line-height: 0.85;
+      vertical-align: baseline;
+    }
+  }
+}

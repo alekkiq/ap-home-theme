@@ -1,0 +1,46 @@
+{
+    "key": "group_683e7e42dd4b0",
+    "title": "Link icon",
+    "fields": [
+        {
+            "key": "field_683e7e458de9a",
+            "label": "Link icon",
+            "name": "link_icon",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Icon that appears before a menu link. Use a valid FontAwesome icon, like \"fas fa-bars\"",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "nav_menu_item",
+                "operator": "==",
+                "value": "all"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1750851721
+}

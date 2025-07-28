@@ -51,12 +51,14 @@ require_once 'inc/helpers/override-core-styles.php';
 require_once 'inc/helpers/theme-hooks.php';
 require_once 'inc/helpers/helper-functions.php';
 require_once 'inc/helpers/timber-helpers.php';
+require_once 'inc/helpers/render-template.php';
 
 /**
  * Block renders
  */
 # require_once 'inc/render-block/post-template.php';
 require_once 'inc/render-block/image.php';
+require_once 'inc/render-block/paragraph.php';
 
 /**
  * Widgets

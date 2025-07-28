@@ -56,7 +56,7 @@ function flipHeaderLayout(isScrolled) {
     }
 
     setHeaderLayout(isScrolled);
-    gsap.set(headerRoot, {});
+    // gsap.set(headerRoot, {});
 
     const newHeight = headerRoot.offsetHeight;
 
@@ -78,8 +78,8 @@ function flipHeaderLayout(isScrolled) {
 
     tl.fromTo(spacer,
         { height: oldHeight },
-        { height: newHeight, duration: 0.6, ease: "power2.inOut" },
-        "-=1"
+        { height: newHeight, duration: 0.75, ease: "power2.inOut" },
+        "-=1.25"
     );
 
     if (isScrolled) {
@@ -87,7 +87,7 @@ function flipHeaderLayout(isScrolled) {
             opacity: 0,
             duration: 0.6,
             onComplete: () => desktopMenu.classList.add("!hidden")
-        }, "-=0.45");
+        }, "-=0.6");
 
         tl.set(hamburgerMenu, { opacity: 0, display: "flex", immediateRender: false });
         tl.to(hamburgerMenu, { opacity: 1, duration: 0.5 }, "=+0.1");
@@ -96,7 +96,7 @@ function flipHeaderLayout(isScrolled) {
             opacity: 0,
             duration: 0.6,
             onComplete: () => hamburgerMenu.classList.add("!hidden")
-        }, "-=0.45");
+        }, "-=0.6");
 
         tl.set(desktopMenu, { opacity: 0, display: "block !important", immediateRender: false });
         tl.to(desktopMenu, { opacity: 1, duration: 0.5 }, "=+0.1");
@@ -157,7 +157,7 @@ window.addEventListener("load", () => {
         stagger: 0.2,
         ease: "power2.out"
     }, "-=0.6")
-    .fromTo("#site-content",
+    .fromTo("#editor-content",
         {
         opacity: 0,
         },
@@ -170,7 +170,7 @@ window.addEventListener("load", () => {
 
 // Hamburger dropdown animations
 let menuIsOpen = false;
-let dropdownTl = gsap.timeline({ paused: true, reversed: true });
+const dropdownTl = gsap.timeline({ paused: true, reversed: true });
 
 dropdownTl
     .fromTo("#mobile-menu", {

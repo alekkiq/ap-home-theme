@@ -127,3 +127,11 @@ function ap_is_sticky( $post_id = '' ) {
 
 	return false;
 }
+
+/**
+ * Get post read time (approximate) in minutes.
+ */
+function ap_get_post_read_time( $content ) {
+    $word_count = str_word_count( wp_strip_all_tags( $content ) );
+    return ceil( $word_count / 200 );
+}

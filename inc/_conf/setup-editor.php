@@ -83,7 +83,7 @@ function ap_set_default_blocks( $allowed_block_types, $editor_context ) {
 		'core/media-text',
 		// 'core/more',
 		'core/block', // Reusable block.
-		// 'core/separator',
+		'core/separator',
 		'core/missing', // New in core 6.0.
 
 		// Widgets.
@@ -92,14 +92,14 @@ function ap_set_default_blocks( $allowed_block_types, $editor_context ) {
 		// 'core/calendar', // New in core 5.3.
 		'core/categories',
 		// 'core/latest-comments',
-		'core/latest-posts',
-		'core/rss', // New in core 5.3.
+		// 'core/latest-posts',
+		// 'core/rss', // New in core 5.3.
 		// 'core/social-link', // New in core 5.4, required for social-links.
 		// 'core/social-links', // New in core 5.4.
 		// 'core/search', // New in core 5.4.
-		'core/tag-cloud', // New in core 5.3.
-		'core/widget-group', // New in core 5.8.
-		'core/legacy-widget', // New in core 5.8.
+		// 'core/tag-cloud', // New in core 5.3.
+		// 'core/widget-group', // New in core 5.8.
+		// 'core/legacy-widget', // New in core 5.8.
 
 		// Theme blocks.
 		'core/site-logo', // New in core 5.8.
@@ -139,41 +139,29 @@ function ap_set_default_blocks( $allowed_block_types, $editor_context ) {
 		'core/post-author-biography', // New in core 6.0.
 
 		// Comments, all new in core 6.0.
-		'core/post-comments',
-		'core/post-comments-form',
-		'core/comment-author-name',
-		'core/comment-content',
-		'core/comment-date',
-		'core/comment-edit-link',
-		'core/comment-reply-link',
-		'core/comment-template',
-		'core/comments-title',
-		'core/comments-query-loop',
-		'core/comments-pagination',
-		'core/comments-pagination-next',
-		'core/comments-pagination-numbers',
-		'core/comments-pagination-previous',
+        // 'core/post-comments',
+		// 'core/post-comments-form',
+		// 'core/comment-author-name',
+		// 'core/comment-content',
+		// 'core/comment-date',
+		// 'core/comment-edit-link',
+		// 'core/comment-reply-link',
+		// 'core/comment-template',
+		// 'core/comments-title',
+		// 'core/comments-query-loop',
+		// 'core/comments-pagination',
+		// 'core/comments-pagination-next',
+		// 'core/comments-pagination-numbers',
+		// 'core/comments-pagination-previous',
 
 		// Embed blocks was refactored to be variations of the base Embed block on core 5.6.
 		// Variations can be set via /assets/js/editor-script-block.js.
 		'core/embed',
 
-		// Gravity Forms.
-		'gravityforms/form',
-
 		// Yoast SEO.
 		'yoast-seo/breadcrumbs',
 		// 'yoast/how-to-block',
 		// 'yoast/faq-block',
-
-		// Advanced Custom Fields.
-		// 'acf/your-block-name',
-
-		// Avidly blocks.
-		'avidly/social-share',
-		'avidly/accordion',
-		'avidly/block-toc',
-		'avidly/block-query',
 
 		// phpcs:enable
 	);
@@ -191,7 +179,6 @@ function ap_find_acf_blocks() {
 
 	foreach (glob($blocks_dir . '*', GLOB_ONLYDIR) as $dir) {
 		$block_name = basename($dir);
-		// ACF expects block names to be prefixed with "acf/"
 		$blocks[] = 'acf/' . $block_name;
 	}
 

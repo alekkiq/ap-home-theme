@@ -1,0 +1,16 @@
+{
+  "name": "acf/testimonials",
+  "title": "Testimonials",
+  "description": "Testimonials element",
+  "category": "ap-theme",
+  "icon": "format-quote",
+  "keywords": ["quote", "testimonial"],
+  "acf": {
+    "mode": "preview",
+    "renderCallback": "acf_block_render_callback"
+  },
+  "supports": {
+    "align": true,
+    "jsx": true
+  }
+}

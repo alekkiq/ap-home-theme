@@ -11,27 +11,24 @@
 
 	<body class="body-class {{ body_class }} bg-lightgray relative">
 		{{ fn('wp_body_open') }}
-		<div class="site-container relative">
-			<div id="site-header" class="header-container container bg-lightgray w-full fixed top-0 z-50">
-				{% include "parts/header-front.twig" %}
+		<div class="site-container">
+			{% set header_bg = is_post ? 'var(--wp--preset--color--dark-purple)' : 'var(--wp--preset--color--lightgray)' %}
+			{% set text_col = is_post ? 'var(--wp--preset--color--white)' : 'var(--wp--preset--color--black)' %}
+			<div id="site-header" class="header-container container w-full fixed top-0 z-50" style="background-color: {{ header_bg }}">
+				{% include "parts/header.twig" with {"header_bg": header_bg, "text_col": text_col} %}
 			</div>
-			<div class="header-spacer w-full bg-lightgray relative -z-50" aria-hidden="true"></div>
+			<div style="background-color: {{ header_bg }}" class="header-spacer max-w-none w-screen relative -z-[5]" aria-hidden="true"></div>
 
 			{# Content block #}
-			<div id="site-content" class="content-wrapper alignfull mt-10">
+			<div id="site-content" class="content-wrapper alignfull">
 				{% block content %}
 					{% include "parts/main.twig" %}
 				{% endblock %}
 			</div>
 
-			{# Fixed contact button #}
-			<div id="side-menu" class="fixed bottom-0 opacity-0 translate-y-[50%] w-full menu:bottom-4 menu:right-4 menu:w-fit lg:bottom-8 lg:right-10 z-10">
-				{% include "parts/side-menu.twig" %}
-			</div>
-
 			{# Global footer #}
-			<div id="site-footer" class="footer-container alignfull mt-8">
-				<div class="relative w-full h-8" style="background-image: url('{{ theme.link }}/assets/img/wave.svg'); background-size: contain; background-repeat: repeat-x;"></div>
+			<div id="site-footer" class="footer-container alignfull">
+				<div class="relative w-full h-8 bg-darkpurple -mb-1" style="mask-image: url('{{ theme.link }}/assets/img/wave.svg'); mask-repeat: repeat-x; mask-size: contain; -webkit-mask-image: url('{{ theme.link }}/assets/img/wave.svg'); -webkit-mask-repeat: repeat-x; -webkit-mask-size: contain;"></div>
 				<div class="bg-darkpurple">
 					{% include "parts/footer.twig" %}
 				</div>
@@ -49,6 +46,7 @@
 			<div class="w-14"></div>
 		</div>
 
+		{# Footer scripts #}
 		{{ fn('wp_footer') }}
 	</body>
 

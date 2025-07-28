@@ -1,0 +1,40 @@
+{% extends "base.twig" %}
+
+{% block content %}
+    <div class="single-post post-content">
+        {# Post "hero" #}
+        <div class="container alignfull pt-8 pb-3 bg-darkpurple">
+            <div class="alignwide text-white">
+                <div>
+                    <h1 class="mb-4">{{ post.title }}</h1>
+                    {% if post.excerpt %}
+                        <div class="child:inline child:text-lg py-4 border-t border-white">
+                            <strong>{{ primary_category.name }}</strong>&nbsp;|&nbsp;<p>{{ post.excerpt({ read_more: "" })|striptags }}</p>
+                        </div>
+                    {% endif %}
+                </div>
+                {% if post.thumbnail %}
+                    <figure>
+                        <img class="block sm:hidden relative w-screen max-w-none left-1/2 right-1/2 -translate-x-1/2" src="{{ post.thumbnail.src }}" alt="{{ post.thumbnail.alt }}">
+                        {% if post.thumbnail.caption %}
+                            <figcaption class="text-md font-medium mt-1">{{ post.thumbnail.caption }}</figcaption>
+                        {% endif %}
+                    </figure>
+                {% endif %}
+            </div>
+        </div>
+        <div class="w-full h-[74px] -mt-[2px]" aria-hidden="true" style="background-image: url('{{ theme.link }}/assets/img/layered-waves-haikei.svg'); background-size: cover; background-repeat: no-repeat;"></div>
+
+        <div id="post-meta" class="container mt-4 mb-6 py-3 border-y border-darkgray">
+            <div class="flex justify-between uppercase font-medium text-base">
+                <span><i class="fa-solid fa-pencil fa-sm me-2"></i>{{- post.author.name -}}</span>
+                <span><i class="fa-solid fa-calendar-days fa-sm me-2"></i>{{- post.date -}}</span>
+                <span><i class="fa-solid fa-book-open-reader fa-sm me-2"></i>{{- fn('ap_get_post_read_time', post.content) -}}&nbsp;{{ esc_x('min', 'ap-theme') }}</span>
+            </div>
+        </div>
+
+        <main id="editor-content" class="container">
+            {{ post.content }}
+        </main>
+    </div>
+{% endblock %}

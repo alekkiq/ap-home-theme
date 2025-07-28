@@ -3,7 +3,7 @@
 #}
 
 <div id="desktop-menu">
-	<div class="growing-line menu:hidden mx-auto bg-darkgray h-[1px] scale-x-0 w-full origin-center"></div>
+	<div style="background-color: {{ text_col }}" class="growing-line menu:hidden mx-auto h-[1px] scale-x-0 w-full origin-center"></div>
 
 	<nav aria-label="{{ esc_x('Primary menu', 'ap-theme') }}">
 		<ul class="mx-0 ps-2 py-1 flex justify-between menu:gap-x-3 md:justify-between items-center list-none">
@@ -11,27 +11,28 @@
 				{% if not item.hide_on_header %}
 					<li class="group main-menu-item inline-flex items-center relative">
 						<a
-							href="{{ item.url }}"
+							href="{{- item.url -}}"
+							style="color: {{ text_col }};"
 							class="text-link menu-item has-animated-underline {% if item.current %}current-page{% endif %}">
 							{% if item.link_icon %}
 								<i class="menu-link-icon fa-regular fa-xs {{ item.link_icon }}"></i>
 							{% endif %}
-							{{ item.title }}
+							{{- item.title -}}
 						</a>
 					</li>
 				{% endif %}
 			{% endfor %}
 			{% set menu_contact = menus.primary_menu.items|last %}
 			<li class="hidden menu:block">
-				<a href="{{ menu_contact.url }}" class="button button__purple main-menu-item group ms-4 sm:text-lg">
+				<a href="{{- menu_contact.url -}}" class="button button__purple main-menu-item group ms-4 sm:text-lg">
 					{% if menu_contact.link_icon %}
 						<i class="fa-md fa-solid {{ menu_contact.link_icon }}"></i>
 					{% endif %}
-					{{ menu_contact.title }}
+					{{- menu_contact.title -}}
 				</a>
 			</li>
 		</ul>
 	</nav>
 
-	<div class="growing-line menu:hidden mx-auto bg-darkgray h-[1px] scale-x-0 w-full origin-center"></div>
+	<div style="background-color: {{ text_col }}" class="growing-line menu:hidden mx-auto h-[1px] scale-x-0 w-full origin-center"></div>
 </div>

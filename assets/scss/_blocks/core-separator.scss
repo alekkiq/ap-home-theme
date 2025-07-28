@@ -1,0 +1,10 @@
+/**
+ * Block: Separator.
+ */
+
+.wp-block-separator {
+    @apply scale-x-0;
+    @apply origin-center;
+    @apply transition-transform duration-[400ms] ease-linear;
+    // @apply max-w-[80%] mx-auto;
+}

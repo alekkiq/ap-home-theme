@@ -1,0 +1,66 @@
+<style>
+    .js-hidden {
+        display: none !important;
+    }
+</style>
+<div
+    id="{{ attributes.id }}"
+    class="align{{ attributes.align }} testimonials grid grid-cols-1 sm:grid-cols-3 gap-8 items-start items-stretch justify-between">
+    {% for testimonial in fields.testimonials %}
+        <div class="card flex flex-col relative">
+            <div class="content flex flex-col items-center justify-between text-center py-6 px-8 text-white relative bg-lightpurple rounded-xl" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 448 512\'%3E%3Cpath fill=\'white\' fill-opacity=\'0.1\'  d=\'M448 296c0 66.3-53.7 120-120 120l-8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l8 0c30.9 0 56-25.1 56-56l0-8-64 0c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l64 0c35.3 0 64 28.7 64 64l0 32 0 32 0 72zm-256 0c0 66.3-53.7 120-120 120l-8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l8 0c30.9 0 56-25.1 56-56l0-8-64 0c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l64 0c35.3 0 64 28.7 64 64l0 32 0 32 0 72z\'/%3E%3C/svg%3E');
+            background-size: 25%;
+            background-position: left 1.75rem top 0.25rem;
+            background-repeat: no-repeat;">
+                <div class="my-6 w-full inline text-base menu:text-md">
+                    <p class="cursor-pointer w-full italic">{{- testimonial.text -}}</p>
+                </div>
+                <div class="inline-flex items-baseline gap-x-4">
+                    <div>
+                        <h3 class="mb-1 sm:mb-2">
+                            <i class="fa-solid fa-id-badge fa-base opacity-60 me-2" aria-hidden="true"></i>
+                            {{- testimonial.name -}}
+                        </h3>
+                        <span class="has-highlight-font-font-family hyphens-auto text-sm menu:text-base font-semibold uppercase">{{- testimonial.role_company -}}</span>
+                    </div>
+                </div>
+            </div>
+            <div aria-hidden="true" class="filler rounded-xl mt-2 pb-1 grow hidden menu:block" style="background-image: repeating-linear-gradient(
+                -45deg,
+                color-mix(in srgb, #592e83 20%, white),
+                color-mix(in srgb, #592e83 20%, white) 10px,
+                transparent 6px,
+                transparent 20px
+            );"></div>
+        </div>
+    {% endfor %}
+
+    {# Add decorative filler to shorter elements with js  #}
+    <script>
+        (function() {
+            const container = document.currentScript.closest(".testimonials");
+            const cards = container.querySelectorAll(".card");
+            let maxHeight = 0;
+
+            cards.forEach(card => {
+                const height = card.offsetHeight;
+                if (height > maxHeight) maxHeight = height;
+            });
+
+            cards.forEach(card => {
+                const filler = card.querySelector(".filler");
+                const content = card.querySelector(".content");
+                const contentHeight = content.offsetHeight;
+                const cardHeight = card.offsetHeight;
+
+                if (cardHeight >= maxHeight) {
+                    filler.classList.add("js-hidden");
+                } else {
+                    const fillerHeight = maxHeight - contentHeight - 28;
+                    filler.classList.remove("js-hidden");
+                    filler.style.height = `${fillerHeight > 0 ? fillerHeight : 0}px`;
+                }
+            });
+        })();
+    </script>
+</div>

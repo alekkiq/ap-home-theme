@@ -2,8 +2,14 @@
     Mobile menu (Hamburger)
 #}
 
+<style>
+    #dropdown-toggle > span {
+        background-color: {{ is_post ? 'var(--wp--preset--color--white)' : 'var(--wp--preset--color--darkgray)' }};
+    }
+</style>
+
 <div id="hamburger-menu" class="disclosure-menu ps-4 py-3 menu:px-6 !hidden" style="opacity: 0;">
-    <button id="dropdown-toggle" class="mobile-menu-toggle menu-burger group relative w-7 h-5 child:bg-darkgray child:h-[2px] child:block child:absolute child:right-0 child:rounded-full menu:after:p-6" aria-label="{{ esc_x('Open navigation', 'ap-theme') }}" aria-expanded="false">
+    <button id="dropdown-toggle" class="mobile-menu-toggle menu-burger group relative w-7 h-5 child:h-[2px] child:block child:absolute child:right-0 child:rounded-full menu:after:p-6" aria-label="{{ esc_x('Open navigation', 'ap-theme') }}" aria-expanded="false">
         {# Animated in _menus.scss #}
         <span class="w-3/5 top-0"></span>
         <span class="w-full top-[10px]"></span>
@@ -33,7 +39,7 @@
                 <li>
                     <a href="{{ menu_contact.url }}" class="button button__purple group">
                         {% if menu_contact.link_icon %}
-                            <i class="fa-lg fa-solid"></i>
+                            <i class="fa-lg fa-solid {{ menu_contact.link_icon }}"></i>
                         {% endif %}
                         {{ menu_contact.title }}
                     </a>

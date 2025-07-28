@@ -1,6 +1,5 @@
 const mix = require('laravel-mix');
 const tailwindcss = require('tailwindcss');
-const copyplugin = require('copy-webpack-plugin');
 
 // require('laravel-mix-imagemin');
 
@@ -19,6 +18,7 @@ mix
 	.js('./assets/js/app.js', 'js/')
 	.js('./assets/js/disclosureMenu.js', 'js/')
 	.js('./assets/js/editor-script-block.js', 'js/')
+	// .js('./assets/js/block-extensions.js', 'js/').react()
 	.sass('./assets/scss/preflight.scss', 'css/')
 	.sass('./assets/scss/app.scss', 'css/')
 	.sass('./assets/scss/editor.scss', 'css/')
